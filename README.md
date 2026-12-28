@@ -31,6 +31,9 @@ Si vienes de [IATinyFish](https://github.com/epanchanaf/IATinyFish), ejecuta `gi
 - `index.html` contiene las lecciones y los archivos de ejemplo.
 - `app.js` gestiona la modalidad, el temario, el progreso, el tema y el portapapeles.
 - `styles.css` contiene el diseño adaptable y los estilos de impresión.
+- `assets/` incluye la captura de la demo y las fuentes Manrope y DM Mono con sus licencias.
 - `reference/` contiene un proyecto Gradle completo y tres entradas de servidor con lógica compartida.
+
+Antes de publicar, ejecuta `python3 scripts/verify_codelab.py` desde la raíz del codelab con Python 3.9 o superior y Bash. Comprueba el orden del temario, compara los bloques de archivo con `reference/` y revisa la sintaxis de los comandos sin ejecutarlos. Para validar el comportamiento, sigue las pruebas del paso 15 en cada modalidad.
 
 GitHub Pages publica la raíz de la rama `main`. Mantén las claves, los códigos y los entornos privados fuera del repositorio. La guía nunca pide que introduzcas una credencial en el navegador del codelab.

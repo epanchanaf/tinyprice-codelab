@@ -30,7 +30,10 @@
     ["nube", "Supabase Cloud"],
     ["google", "Google Cloud Run"],
   ]);
-  const selectedMode = urlMode ?? localStorage.getItem(modeKey);
+  function getSetting(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  const selectedMode = urlMode ?? getSetting(modeKey);
   let mode = modes.has(selectedMode) ? selectedMode : "local";
 
   const saved = readState();
@@ -46,13 +49,17 @@
   }
 
   function writeState() {
-    localStorage.setItem(modeKey, mode);
-    localStorage.setItem(storageKey + "-" + mode, JSON.stringify({
-      currentStep,
-      completed: [...completed],
-      qa: [...qa],
-      theme: document.documentElement.dataset.theme || "light",
-    }));
+    try {
+      localStorage.setItem(modeKey, mode);
+      localStorage.setItem("tinyprice-theme", document.documentElement.dataset.theme);
+      localStorage.setItem(storageKey + "-" + mode, JSON.stringify({
+        currentStep,
+        completed: [...completed],
+        qa: [...qa],
+      }));
+    } catch {
+      // Navigation also works when browser storage is disabled.
+    }
   }
 
   function displayMode() {
@@ -65,7 +72,7 @@
     document.querySelectorAll("[data-qa]").forEach((box) => {
       box.checked = qa.has(box.dataset.qa);
     });
-    completeCodelab.textContent = completed.size === pages.length ? "¡Completado! ✓" : "Completar codelab";
+
   }
 
   modeButtons.forEach((button) => button.addEventListener("click", () => {
@@ -84,7 +91,7 @@
     const url = new URL(location.href);
     url.searchParams.set("modo", mode);
     if (url.protocol !== "file:") history.replaceState(null, "", url);
-    showStep(currentStep, { instant: true });
+    showStep(currentStep, { instant: true, keepScroll: button.closest(".route-options") !== null });
     showToast(modes.get(mode));
   }));
 
@@ -117,7 +124,14 @@
       else link.removeAttribute("aria-current");
     });
 
+    document.body.classList.toggle("is-intro", currentStep === 0);
     doneCheckbox.checked = completed.has(currentStep);
+    const pending = firstPendingLesson();
+    completeCodelab.textContent = pending >= 0
+      ? `Revisar paso ${pending + 1} →`
+      : completed.has(pages.length - 1) ? "¡Completado! ✓" : "Completar codelab";
+    const start = document.getElementById("startLab");
+    start.firstChild.textContent = completed.has(0) ? "Continuar " : "Empezar el codelab ";
     prevButton.disabled = currentStep === 0;
     nextButton.disabled = currentStep === pages.length - 1;
     nextButton.textContent = currentStep === pages.length - 2 ? "Finalizar →" : "Siguiente →";
@@ -125,14 +139,22 @@
     progressLabel.textContent = `Paso ${currentStep + 1} de ${pages.length}`;
     document.title = `${currentStep + 1}. ${pages[currentStep].dataset.title} · TinyPrice Codelab`;
 
-    const navigated = (currentStep / (pages.length - 1)) * 100;
-    progressValue.style.width = `${navigated}%`;
+
     const completion = Math.round((completed.size / pages.length) * 100);
+    progressValue.style.width = `${completion}%`;
     progressPercent.textContent = `${completion}%`;
 
     if (!options.keepHash) history.replaceState(null, "", `#step-${currentStep}`);
-    if (!options.keepScroll) window.scrollTo({ top: 0, behavior: options.instant ? "auto" : "smooth" });
     closeMenu();
+    if (!options.keepScroll) {
+      document.getElementById("lesson-content").focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    const link = stepLinks[currentStep];
+    if (lessonNav.clientHeight && (link.offsetTop < lessonNav.scrollTop ||
+        link.offsetTop + link.offsetHeight > lessonNav.scrollTop + lessonNav.clientHeight)) {
+      lessonNav.scrollTop = Math.max(0, link.offsetTop - lessonNav.clientHeight / 2);
+    }
     writeState();
   }
 
@@ -143,15 +165,25 @@
   }
 
   function closeMenu() {
+    document.body.classList.remove("menu-visible");
+    document.getElementById("lesson-content").inert = false;
     lessonNav.classList.remove("open");
     navScrim.classList.remove("open");
     menuButton.setAttribute("aria-expanded", "false");
   }
 
   function openMenu() {
+    document.body.classList.add("menu-visible");
+    document.getElementById("lesson-content").inert = true;
     lessonNav.classList.add("open");
     navScrim.classList.add("open");
     menuButton.setAttribute("aria-expanded", "true");
+    stepLinks[currentStep].focus();
+  }
+
+  function dismissMenu() {
+    closeMenu();
+    menuButton.focus();
   }
 
   function showToast(message) {
@@ -167,42 +199,75 @@
   }));
 
   prevButton.addEventListener("click", () => showStep(currentStep - 1));
-  nextButton.addEventListener("click", () => {
-    setComplete(currentStep, true);
-    showStep(currentStep + 1);
+  nextButton.addEventListener("click", () => showStep(currentStep + 1));
+  document.getElementById("startLab").addEventListener("click", () => {
+    if (!completed.has(0)) {
+      const intro = document.getElementById("modalidades");
+      intro.querySelector("h2").focus({ preventScroll: true });
+      intro.scrollIntoView();
+      return;
+    }
+    const pending = pages.findIndex((_, i) => i > 0 && !completed.has(i));
+    showStep(pending === -1 ? pages.length - 1 : pending);
   });
   doneCheckbox.addEventListener("change", () => setComplete(currentStep, doneCheckbox.checked));
 
   menuButton.addEventListener("click", () => {
     lessonNav.classList.contains("open") ? closeMenu() : openMenu();
   });
-  navScrim.addEventListener("click", closeMenu);
+  navScrim.addEventListener("click", dismissMenu);
+  document.getElementById("closeNav").addEventListener("click", dismissMenu);
 
   document.addEventListener("keydown", (event) => {
-    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+    if (lessonNav.classList.contains("open")) {
+      if (event.key === "Escape") dismissMenu();
+      if (event.key === "Tab") {
+        const stops = lessonNav.querySelectorAll("a, button");
+        const first = stops[0];
+        const last = stops[stops.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+      return;
+    }
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        document.activeElement?.closest("input, textarea, select, pre, [contenteditable]")) return;
     if (event.key === "ArrowRight" && currentStep < pages.length - 1) showStep(currentStep + 1);
     if (event.key === "ArrowLeft" && currentStep > 0) showStep(currentStep - 1);
-    if (event.key === "Escape") closeMenu();
+
   });
 
   document.querySelectorAll("pre").forEach((pre) => {
+    const code = pre.querySelector("code");
+    const toolbar = document.createElement("span");
+    toolbar.className = "code-tools";
+    toolbar.textContent = code.className.replace("language-", "").replace("shell", "Terminal");
+    code.tabIndex = 0;
     const button = document.createElement("button");
     button.className = "copy-button";
     button.type = "button";
     button.textContent = "Copiar";
     button.setAttribute("aria-label", "Copiar bloque de código");
     button.addEventListener("click", async () => {
-      const code = pre.querySelector("code")?.innerText || pre.innerText;
+
       try {
-        await navigator.clipboard.writeText(code);
+        await navigator.clipboard.writeText(code.textContent);
         button.textContent = "Copiado ✓";
         showToast("Código copiado");
         setTimeout(() => { button.textContent = "Copiar"; }, 1600);
       } catch {
-        showToast("No se pudo copiar; selecciona el código manualmente");
+        const selection = window.getSelection();
+        selection.selectAllChildren(code);
+        showToast("Código seleccionado. Usa Ctrl+C o ⌘C para copiarlo.");
       }
     });
-    pre.prepend(button);
+    toolbar.append(button);
+    pre.prepend(toolbar);
   });
 
   document.querySelectorAll("[data-qa]").forEach((checkbox) => {
@@ -213,17 +278,26 @@
     });
   });
 
-  const preferredTheme = saved.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  document.documentElement.dataset.theme = preferredTheme;
+  const preferredTheme = getSetting("tinyprice-theme") || saved.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    themeButton.textContent = theme === "dark" ? "Modo claro" : "Modo oscuro";
+    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#111b18" : "#f5f4ee";
+  }
+  applyTheme(preferredTheme);
   themeButton.addEventListener("click", () => {
-    document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
     writeState();
   });
 
-  completeCodelab?.addEventListener("click", () => {
-    pages.forEach((_, index) => completed.add(index));
-    showStep(pages.length - 1, { keepScroll: true, keepHash: true });
-    completeCodelab.textContent = "¡Completado! ✓";
+  function firstPendingLesson() {
+    return pages.findIndex((_, i) => i < pages.length - 1 && !completed.has(i));
+  }
+
+  completeCodelab.addEventListener("click", () => {
+    const pending = firstPendingLesson();
+    if (pending >= 0) return showStep(pending);
+    setComplete(pages.length - 1, true);
     showToast("Codelab completado al 100%");
   });
 

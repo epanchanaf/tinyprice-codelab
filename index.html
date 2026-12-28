@@ -4,33 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Codelab paso a paso para crear TinyPrice con Android, Jetpack Compose, TinyFish y un servidor local, Supabase Cloud o Google Cloud Run.">
-  <meta name="theme-color" content="#ffffff">
-  <title>TinyPrice Codelab · Android + TinyFish + Cloud Run y Supabase</title>
-  <link rel="stylesheet" href="styles.css?v=20261228g">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>TinyPrice · Codelab de Android por Edgardo Panchana</title>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261228p">
 </head>
-<body>
+<body class="is-intro">
   <a class="skip-link" href="#lesson-content">Saltar al contenido</a>
-
   <header class="topbar">
-    <button class="icon-button menu-button" id="menuButton" aria-label="Abrir temario" aria-expanded="false" aria-controls="lessonNav">
-      <span></span><span></span><span></span>
-    </button>
-    <a class="brand" href="#step-0" data-step-link="0" aria-label="Ir al inicio del codelab">
-      <span class="brand-mark" aria-hidden="true">◒</span>
-      <span>
-        <strong>TinyPrice</strong>
-        <small>Codelab</small>
-      </span>
-    </a>
-    <div class="topbar-title">Crea un comparador de ofertas con búsqueda web real</div>
-    <div class="topbar-actions">
+    <div class="header-row">
+      <div class="identity">
+        <a class="monogram" href="https://epanchanaf.github.io/" aria-label="Perfil de Edgardo Panchana">EP<span>.</span></a>
+        <a class="brand" href="#step-0" data-step-link="0" aria-label="Ir al inicio del codelab">TinyPrice</a>
+      </div>
       <div class="route-switch" role="group" aria-label="Modalidad del laboratorio">
         <button type="button" data-mode="local" aria-pressed="true">Local</button>
         <button type="button" data-mode="nube" aria-pressed="false">Supabase</button>
         <button type="button" data-mode="google" aria-pressed="false">Google Cloud</button>
       </div>
-      <span class="duration" title="Duración estimada">⏱ 2 h 50 min</span>
-      <button class="icon-button" id="themeButton" aria-label="Cambiar tema" title="Cambiar tema">◐</button>
+      <div class="topbar-actions">
+        <button class="menu-button" id="menuButton" aria-label="Abrir temario" aria-expanded="false" aria-controls="lessonNav"><span aria-hidden="true">☰</span> Temario</button>
+        <button class="theme-toggle" id="themeButton">Modo oscuro</button>
+      </div>
     </div>
   </header>
 
@@ -39,7 +35,7 @@
   <div class="app-shell">
     <aside class="lesson-nav" id="lessonNav" aria-label="Pasos del codelab">
       <div class="nav-summary">
-        <p class="eyebrow">TU PROGRESO</p>
+        <div class="nav-title"><p class="eyebrow">Tu progreso</p><button type="button" id="closeNav" aria-label="Cerrar temario">×</button></div>
         <div class="progress-copy"><strong id="progressLabel">Paso 1 de 16</strong><span id="progressPercent">0%</span></div>
       </div>
 
@@ -64,46 +60,40 @@
         </ol>
       </nav>
 
-      <div class="legend" aria-label="Leyenda de bloques">
-        <p class="eyebrow">BLOQUES</p>
-        <span><b class="dot android"></b>Android</span>
-        <span><b class="dot tinyfish"></b>TinyFish</span>
-        <span><b class="dot supabase"></b>Servidor</span>
-      </div>
+      <a class="author" href="https://epanchanaf.github.io/" target="_blank" rel="noreferrer">Edgardo Panchana ↗</a>
     </aside>
 
-    <button class="nav-scrim" id="navScrim" aria-label="Cerrar temario"></button>
+    <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
 
     <main class="lesson" id="lesson-content" tabindex="-1">
       <article class="lesson-page active" id="step-0" data-step="0" data-title="Antes de comenzar">
         <div class="hero">
           <div class="hero-copy">
-            <span class="track-badge intro">CODELAB · 5.º NIVEL DE CARRERA</span>
-            <h1>Crea TinyPrice: ofertas web en una app Android</h1>
-            <p class="lead">Construye una app con Jetpack Compose que compara precios. Primero usa ofertas de ejemplo. Después conecta TinyFish Search y Agent con Docker local, Supabase Cloud o Google Cloud Run.</p>
-            <div class="hero-meta">
-              <span>⏱ 2 h 50 min</span><span>▦ 16 pasos</span><span>⌁ Kotlin + TypeScript</span>
+            <div class="hero-meta"><span>16 pasos</span><span>2 h 50 min aprox.</span></div>
+            <p class="eyebrow">Codelab de Android · 5.º nivel</p>
+            <h1>Construye<br><em>TinyPrice.</em></h1>
+            <p class="lead">Crea una app que compara precios con Jetpack Compose y TinyFish. Empieza con tres ofertas de ejemplo y conecta el servidor que elijas.</p>
+            <div class="hero-actions">
+              <button type="button" class="primary-button" id="startLab">Empezar el codelab <span aria-hidden="true">→</span></button>
+              <a href="https://github.com/epanchanaf/tinyprice-codelab/tree/main/reference" target="_blank" rel="noreferrer">Ver código ↗</a>
             </div>
           </div>
-          <div class="phone-preview" aria-label="Vista previa ilustrada de TinyPrice">
-            <div class="phone-camera"></div>
-            <div class="mini-appbar"><b>◒</b><span><strong>TinyPrice</strong><small>Búsqueda web inteligente</small></span></div>
-            <div class="mini-search">⌕ Nintendo Switch OLED <b>Buscar</b></div>
-            <div class="mini-hero"><small>DEMO · OFERTAS</small><strong>Encuentra la mejor compra.</strong><span>Compara fuentes sin abrir diez pestañas.</span></div>
-            <div class="mini-card"><span>Pixel Store</span><b>$329</b><strong>Nintendo Switch OLED</strong><small>Envío gratis · ★ 4.8</small></div>
-          </div>
+          <figure class="app-art">
+            <div class="device"><img src="assets/tinyprice.png" alt="TinyPrice en el emulador de Android con la búsqueda Nintendo Switch OLED" width="1080" height="2400"></div>
+          </figure>
         </div>
 
-
-
-        <section>
-          <h2>Elige dónde ejecutar la búsqueda</h2>
-          <p>La app y el motor de comparación son los mismos. Elige una modalidad con los botones de la barra superior. Desde el paso 10 verás las instrucciones que corresponden a tu elección. Puedes volver a este paso y cambiar de ruta.</p>
-<div class="requirements route-options">
-  <div><b>Local · Docker</b><span>Ejecutas Supabase Edge Runtime en tu equipo. Conecta un emulador o un teléfono por USB. No necesitas cuenta de Supabase.</span></div>
-  <div><b>Supabase Cloud</b><span>Despliegas una función HTTPS en tu propio proyecto. El teléfono puede usar otra red. Necesitas una cuenta de Supabase y Node.js.</span></div>
-  <div><b>Google Cloud · Cloud Run</b><span>Creas una imagen Docker y la ejecutas en Cloud Run. Aprenderás a gestionar secretos, permisos, costos y limpieza.</span></div>
-</div><div data-route="local">
+        <section class="home-section" id="modalidades">
+          <p class="section-label">01 / Modalidades</p>
+          <div>
+          <h2 tabindex="-1">Elige dónde ejecutar tu servidor.</h2>
+          <p>Los nueve primeros pasos son comunes. Selecciona una ruta para adaptar la instalación, las pruebas y la limpieza de recursos a partir del paso 10.</p>
+          <div class="route-options" role="group" aria-label="Elegir servidor">
+            <button type="button" data-mode="local" aria-pressed="true"><span>01</span><strong>Docker local</strong>Ejecuta el servidor en tu equipo y conecta un emulador o teléfono por USB.</button>
+            <button type="button" data-mode="nube" aria-pressed="false"><span>02</span><strong>Supabase Cloud</strong>Despliega una función HTTPS en tu propio proyecto con Node.js y la CLI de Supabase.</button>
+            <button type="button" data-mode="google" aria-pressed="false"><span>03</span><strong>Google Cloud Run</strong>Publica un contenedor, administra permisos y controla el costo de la práctica.</button>
+          </div>
+<div data-route="local">
 <aside class="callout info"><b>Modalidad seleccionada · Local</b><p>Usarás el puerto 9000 del equipo. Las búsquedas reales sí necesitan Internet y una clave de TinyFish.</p></aside>
 </div>
 <div data-route="nube" hidden>
@@ -112,19 +102,24 @@
 <div data-route="google" hidden>
 <aside class="callout info"><b>Modalidad seleccionada · Google Cloud</b><p>Usarás un proyecto exclusivo con facturación habilitada. Antes del despliegue configurarás alertas y probarás el contenedor sin enviar consultas a TinyFish.</p></aside>
 </div>
+          </div>
         </section>
 
-        <section>
-          <h2>Ruta del laboratorio</h2>
+        <section class="home-section">
+          <p class="section-label">02 / Recorrido</p>
+          <div><h2>De la demo a la búsqueda real.</h2>
           <ol class="learning-route">
 <li><b>Pasos 1–4.</b> Distingue cómo Search encuentra páginas y cómo Agent extrae precios. Si solo quieres la demo, puedes posponer el registro.</li>
 <li><b>Pasos 5–9.</b> Descarga el proyecto, construye las capas de Android y comprueba la demo con “Nintendo Switch OLED”.</li>
 <li><b>Pasos 10–13.</b> Configura el servidor de tu modalidad. Prueba la validación antes de gastar créditos.</li>
 <li><b>Pasos 14–16.</b> Instala la app conectada, comprueba las ofertas, ejecuta las pruebas y cierra el entorno.</li></ol>
+          <p>¿Quieres probar primero sin cuentas ni claves? <a href="#step-4" data-step-link="4">Ve al paso 5</a>, sigue hasta el 9 y ejecuta las pruebas del 15.</p>
+          </div>
         </section>
 
-        <section>
-          <h2>Qué necesitas</h2>
+        <section class="home-section">
+          <p class="section-label">03 / Requisitos</p>
+          <div><h2>Prepara tu equipo.</h2>
           <div class="requirements">
 <div><b>Android Studio y Git</b><span>JDK 25, SDK 37, Build Tools 37.0.0 y Platform Tools. El proyecto incluye Gradle 9.6.0.</span></div>
 <div><b>Emulador o dispositivo</b><span>Android 6.0 (API 23) o posterior. Para un teléfono físico, prepara un cable USB.</span></div>
@@ -139,11 +134,13 @@
 <div data-route="google" hidden>
 <p>Instala Docker, <a href="https://docs.cloud.google.com/sdk/docs/install">Google Cloud CLI</a> y, para las pruebas sin red, Deno 2. Prepara un gestor de contraseñas. Si no tienes autorización para facturar, usa la demo o completa solo las pruebas locales del paso 12.</p>
 </div>
+          </div>
         </section>
 
-        <section>
-          <h2>Cómo seguir la práctica</h2>
-          <p>Los bloques de terminal se ejecutan en tu equipo. Abre los desplegables para consultar y copiar cada archivo completo. Si usas la referencia preparada, ya contienen ese código. Marca cada paso al alcanzar su resultado esperado. El navegador guarda tu progreso, la modalidad y el tema.</p><aside class="callout warning"><b>Una regla para todo el laboratorio</b><p>Nunca pegues una clave en esta página, en Kotlin, en una captura ni en GitHub. Los ejemplos usan datos ficticios.</p></aside><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>Puedes explicar dónde se ejecutará tu servidor y qué necesitas para probar la demo sin cuenta.</p></div></div>
+        <section class="home-section">
+          <p class="section-label">04 / Método</p>
+          <div><h2>Avanza paso a paso.</h2>
+          <p>Ejecuta los comandos en Bash en tu equipo. Si tu terminal abre Zsh o PowerShell, entra primero en Bash o Git Bash. Abre los desplegables para consultar y copiar cada archivo completo. Si usas la solución de referencia, los archivos ya contienen ese código. Marca cada paso cuando alcances su resultado esperado. Siguiente y las flechas del teclado permiten navegar sin marcarlo. El navegador guarda tu progreso, la modalidad y el tema.</p><aside class="callout warning"><b>Una regla para todo el laboratorio</b><p>Nunca pegues una clave en esta página, en Kotlin, en una captura ni en GitHub. Los ejemplos usan datos ficticios.</p></aside></div><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>Puedes explicar dónde se ejecutará tu servidor y qué necesitas para probar la demo sin cuenta.</p></div></div>
         </section>
       </article>
 
@@ -191,7 +188,7 @@
         <section>
           <h2>Flujo dentro de Android</h2>
           <p>Compose emite un evento. El ViewModel valida la consulta y pide los datos al repositorio. Retrofit envía el POST y Gson convierte la respuesta. El ViewModel publica el estado mediante <code>StateFlow</code> y Compose vuelve a dibujar la pantalla.</p><pre><code class="language-text">DealsEvent → DealsViewModel → DealsRepository
-          ← DealsUiState   ← List&lt;ProductOffer&gt;</code></pre><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>Identifica dónde se usa la clave de TinyFish y explica por qué Android recibe un importe y una moneda por separado.</p></div></div>
+          ← DealsUiState   ← List&lt;ProductOffer&gt;</code></pre><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>Identifica dónde se usa la clave de TinyFish y explica por qué Android recibe un importe y una moneda por separado.</p></div></div>
         </section>
       </article>
 
@@ -203,7 +200,7 @@
 
         <section>
           <h2>1. Abre el enlace de referencia</h2>
-          <p>El registro comienza aquí porque el parámetro <code>ref</code> identifica el enlace del instructor. Si abres TinyFish por otra ruta y te registras desde allí, el referido podría no quedar asociado a tu nueva cuenta. Abre el botón y conserva esa pestaña durante el proceso.</p>
+          <p>Si necesitas una cuenta, puedes usar el enlace del instructor. El programa de referidos puede otorgar créditos a ambas partes según sus condiciones vigentes. También puedes <a href="https://agent.tinyfish.ai/sign-up" target="_blank" rel="noreferrer">registrarte directamente</a>.</p>
           <div class="referral-card">
             <div>
               <span class="referral-label">ENLACE DEL INSTRUCTOR</span>
@@ -212,8 +209,7 @@
             </div>
             <a class="referral-button" href="https://agent.tinyfish.ai/sign-up?ref=v1.dXNlcl8zS0hjb0luTUEwUG9JWmtreHNNT3QzaEdWa2E.6Uxo8foWd4er6FOBL24b1Uvx8knIQCS7pRrPzpB6r5U" target="_blank" rel="noreferrer">Crear mi cuenta con el enlace de referencia ↗</a>
           </div>
-          <aside class="callout warning"><b>El enlace de referencia es obligatorio para obtener el beneficio</b><p>No abras una página de registro distinta ni escribas manualmente la dirección de TinyFish. Entra desde el botón del codelab y no elimines el parámetro <code>ref</code>; de lo contrario, TinyFish podría no asociar los créditos al participante ni al instructor. La entrega y vigencia de los créditos dependen de las condiciones actuales del programa de referidos de TinyFish.</p></aside>
-        </section>
+          </section>
 
         <section>
           <h2>2. Regístrate con correo electrónico</h2>
@@ -223,7 +219,7 @@
             <div><b>Email address</b><p>Escribe un correo personal al que puedas acceder durante el laboratorio y pulsa <i>Continue</i>.</p></div>
           </div>
           <ol class="flow-list signup-flow">
-            <li><span>1</span><div><b>Abre el formulario</b><p>Comprueba que la URL comienza con <code>https://agent.tinyfish.ai/sign-up</code> y mantiene <code>?ref=...</code>.</p></div></li>
+            <li><span>1</span><div><b>Abre el formulario</b><p>Comprueba que la URL comienza con <code>https://agent.tinyfish.ai/sign-up</code>.</p></div></li>
             <li><span>2</span><div><b>Introduce el correo</b><p>Baja hasta <b>Email address</b>, escribe la dirección completa, revisa que no tenga espacios ni errores y pulsa <b>Continue</b>.</p></div></li>
             <li><span>3</span><div><b>Abre el mensaje de TinyFish</b><p>Consulta la bandeja de entrada del mismo correo. Si no aparece, espera un momento y revisa Spam, No deseado o Promociones.</p></div></li>
             <li><span>4</span><div><b>Verifica la dirección</b><p>Utiliza el enlace o código que muestre el correo. No compartas ese enlace o código con otra persona.</p></div></li>
@@ -234,7 +230,7 @@
 
         <section>
           <h2>3. Crea la API key</h2>
-          <p>Una API key es una credencial que permite a un programa llamar a TinyFish en nombre de tu cuenta. Puede mostrarse una sola vez al crearla: por eso debes copiarla a un lugar privado antes de cerrar la pantalla. La configurarás en el paso 13, en el servidor de tu modalidad.</p>
+          <p>Una API key es una credencial que permite a un programa llamar a TinyFish en nombre de tu cuenta. Puede mostrarse una sola vez al crearla: por eso debes copiarla a un lugar privado antes de cerrar la pantalla. La configurarás en el paso 11 de Google Cloud o en el paso 13 de Docker y Supabase.</p>
           <ol>
             <li>Dentro del panel abre <b>API Keys</b>, o visita <a href="https://agent.tinyfish.ai/api-keys" target="_blank" rel="noreferrer">agent.tinyfish.ai/api-keys</a> después de iniciar sesión.</li>
             <li>Pulsa <b>Create API Key</b>.</li>
@@ -249,12 +245,11 @@
           <h2>4. Revisa créditos, consumo y claves</h2>
           <ol>
             <li>Abre el apartado de cuenta, Wallet o uso que muestre el panel de TinyFish.</li>
-            <li>Comprueba si el referido quedó asociado y anota el saldo o beneficio que muestre tu cuenta; no uses una cantidad fija del tutorial porque el programa puede cambiar.</li>
+            <li>Comprueba el saldo de tu cuenta. Si usaste un referido, revisa en el panel si se aplicó algún beneficio.</li>
             <li>Revisa las condiciones vigentes de Search y Agent en tu panel. Una consulta puede iniciar varias verificaciones y consumir créditos.</li>
-            <li>Si sospechas que una clave se expuso, crea una sustituta, actualiza el secreto de Supabase, prueba la función y revoca la clave anterior.</li>
+            <li>Si se expone una clave, revócala en TinyFish, crea otra y actualiza el servidor de tu modalidad antes de volver a probar.</li>
           </ol>
-          <aside class="callout info"><b>El referido beneficia a ambas partes</b><p>Usar la URL del instructor permite que TinyFish asocie los créditos promocionales tanto al participante como al instructor, cuando se cumplan las condiciones vigentes. El codelab no promete una cantidad ni una fecha de entrega.</p></aside>
-        </section>
+          </section>
 
         <section>
           <h2>5. Comprueba el resultado</h2>
@@ -264,7 +259,7 @@
             <li>La sección API Keys muestra al menos una clave activa.</li>
             <li>La clave está en un lugar privado y no dentro del repositorio.</li>
           </ul>
-          <div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>Tienes una cuenta funcional y una API key preparada. Ahora estudiarás cómo usarla en el servidor.</p></div></div>
+          <div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>Tienes una cuenta funcional y una API key preparada. Ahora estudiarás cómo usarla en el servidor.</p></div></div>
         </section>
 
       </article>
@@ -293,7 +288,7 @@
 
         <section>
           <h2>3. Practica con tres resultados</h2>
-          <p>Compara una funda de 18 USD, una consola de 329 USD y otra de 340 USD. ¿Cuál recibe la etiqueta de mejor precio? ¿Qué ocurre si la segunda consola cuesta 320 EUR?</p><details><summary>Comprobar mi respuesta</summary><p>Se descarta la funda. Gana la consola de 329 USD. Si las monedas difieren, no se asigna la etiqueta. El algoritmo compara el precio del producto sin sumar el envío.</p></details><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>Puedes explicar por qué una búsqueda puede devolver cero ofertas aunque Search haya encontrado páginas.</p></div></div>
+          <p>Compara una funda de 18 USD, una consola de 329 USD y otra de 340 USD. ¿Cuál recibe la etiqueta de mejor precio? ¿Qué ocurre si la segunda consola cuesta 320 EUR?</p><details><summary>Comprobar mi respuesta</summary><p>Se descarta la funda. Gana la consola de 329 USD. Si las monedas difieren, no se asigna la etiqueta. El algoritmo compara el precio del producto sin sumar el envío.</p></details><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>Puedes explicar por qué una búsqueda puede devolver cero ofertas aunque Search haya encontrado páginas.</p></div></div>
         </section>
       </article>
 
@@ -319,23 +314,29 @@
 
         <section>
           <h2>2. Descarga la referencia</h2>
+          <p>Abre <b>Bash</b> en macOS o Linux, o <b>Git Bash</b> en Windows. En macOS puedes iniciar Bash escribiendo <code>bash</code>. Los comandos usan variables de sesión, así que mantén abierta esa terminal. Comprueba que tienes Git, tar y curl.</p>
+          <pre><code class="language-shell">git --version
+tar --version
+curl --version</code></pre>
+          <p>Si es tu primera descarga, ejecuta las dos líneas siguientes. Si ya clonaste el proyecto, usa la opción que aparece debajo.</p>
           <pre><code class="language-shell">git clone https://github.com/epanchanaf/tinyprice-codelab.git
-cd tinyprice-codelab/reference</code></pre><p>Si ya clonaste IATinyFish con sus submódulos, entra en <code>IATinyFish/codelab-tinyprice/reference</code> y omite la segunda descarga. Esta carpeta tiene su propio módulo Android y admite las tres modalidades.</p><aside class="callout info"><b>Elige cómo aprender</b><p>Para ejecutar la solución, permanece en <code>reference/</code>. Para construirla archivo por archivo, realiza la práctica desplegable antes de continuar.</p></aside><details class="optional"><summary>Construcción guiada desde una base mínima</summary><p>Desde <code>reference/</code>, crea una carpeta nueva junto al repositorio. El comando extrae la configuración, recursos y pruebas del commit descargado. Los archivos Kotlin de la aplicación y las funciones se añadirán en los pasos 6 a 12. Usa una carpeta vacía.</p><pre><code class="language-shell">set -o pipefail
+cd tinyprice-codelab/reference</code></pre><p>Si ya clonaste IATinyFish con sus submódulos, abre una terminal en <code>IATinyFish/</code> y ejecuta <code>git submodule update --init --recursive</code> y luego <code>cd codelab-tinyprice/reference</code>. Esta carpeta tiene su propio módulo Android y admite las tres modalidades.</p><aside class="callout info"><b>Elige cómo aprender</b><p>Para ejecutar la solución, permanece en <code>reference/</code>. Para construirla archivo por archivo, realiza la práctica desplegable antes de continuar.</p></aside><details class="optional"><summary>Construcción guiada desde una base mínima</summary><p>Desde <code>reference/</code>, crea una carpeta nueva junto al repositorio. El comando extrae la configuración, recursos y pruebas del commit descargado. Los archivos Kotlin de la aplicación y las funciones se añadirán en los pasos 6 a 12. Usa una carpeta vacía.</p><pre><code class="language-shell">set -o pipefail
+test -f gradlew &amp;&amp; test -f ../index.html &amp;&amp;
 mkdir ../../TinyPriceLab &amp;&amp;
 git -C .. archive HEAD:reference .gitignore .gitattributes gradle gradlew gradlew.bat gradle.properties settings.gradle.kts build.gradle.kts app/build.gradle.kts app/src/debug app/src/main/AndroidManifest.xml app/src/main/res app/src/main/keepRules app/src/test app/src/androidTest supabase/.env.local.example supabase/config.toml docker-compose.edge-functions.yml tests | tar -x -C ../../TinyPriceLab &amp;&amp;
 cd ../../TinyPriceLab &amp;&amp;
 git init &amp;&amp;
 mkdir -p app/src/main/java/com/apps/iatinyfish/{data/{model,remote,repository},ui/{deals,theme}} &amp;&amp;
-mkdir -p supabase/functions/{main,_shared,search-products} google-cloud</code></pre><p>En este recorrido, tu raíz es <code>TinyPriceLab/</code>. Crea cada archivo desplegable con la ruta indicada y copia su contenido completo. El manifiesto hace referencia a MainActivity, que se añadirá en el paso 9.</p></details>
+mkdir -p supabase/functions/{main,_shared,search-products} google-cloud</code></pre><p>Al finalizar, <code>pwd</code> debe terminar en <code>TinyPriceLab</code>. Si ya existe esa carpeta, el comando se detiene para conservar tu trabajo. Reanuda tu copia o utiliza una ubicación nueva. Crea cada archivo desplegable con la ruta indicada y copia su contenido completo. El manifiesto hace referencia a MainActivity, que se añadirá en el paso 9.</p></details>
         </section>
 
         <section>
           <h2>3. Comprueba la instalación</h2>
           <p>En Android Studio elige <b>Open</b> y abre la raíz elegida, donde están <code>app/</code>, <code>gradlew</code> y <code>supabase/</code>. Espera la sincronización. No compartas el archivo <code>local.properties</code> que se genera con la ruta del SDK.</p><pre><code class="language-shell">java -version
 ./gradlew --version
-adb devices</code></pre><p>En Windows puedes usar <code>./gradlew.bat</code> en Git Bash. Si no se encuentra adb, agrega <code>platform-tools</code> de tu SDK al PATH. Conecta un único dispositivo y acepta la autorización.</p>
+adb devices</code></pre><p>En Windows puedes usar <code>./gradlew.bat</code> en Git Bash. En macOS o Linux, si falta el permiso de ejecución, usa <code>chmod +x gradlew</code>. Si no se encuentra adb, agrega <code>platform-tools</code> de tu SDK al PATH. Conecta un único dispositivo y acepta la autorización. Si usas un emulador, inicia una imagen desde <b>Tools → Device Manager</b> y espera a ver el escritorio de Android. Si el dispositivo aparece como <code>offline</code> o <code>unauthorized</code>, espera el arranque o acepta la depuración y vuelve a ejecutar <code>adb devices</code>.</p>
         </section><details class="optional"><summary>Práctica opcional · Android CLI, Codex y Gemini CLI</summary><section>
-          <h2>3. Comprende qué aporta una Agent Skill</h2>
+          <h2>Qué aporta una habilidad de Android</h2>
           <p>Una skill no es una dependencia de la app ni se incluye en el APK. Es un paquete de instrucciones para el agente: su archivo <code>SKILL.md</code> describe cuándo debe activarse y cómo utilizar herramientas, mientras <code>references/</code> conserva procedimientos especializados.</p>
           <p>Por ejemplo, podrías pedirle a Gemini que compruebe si hay un emulador disponible. La skill le indica qué comandos de Android CLI son pertinentes y cómo interpretar el resultado. Tú sigues revisando lo que propone y decides si ejecutas una instalación o un cambio en tu equipo.</p>
           <div class="requirements skill-capabilities">
@@ -373,9 +374,9 @@ gemini --version</code></pre>
           <aside class="callout note"><b>Instalación segura</b><p>Instala el paquete oficial <code>@google/gemini-cli</code> desde npm. El comando global se ejecuta una sola vez por computadora; no se agrega a <code>package.json</code> ni se incluye en el APK.</p></aside>
         </section><section>
           <h2>6. Instala <code>android-cli</code> dentro del proyecto</h2>
-          <p>Desde la raíz de <code>IATinyFish</code> ejecuta:</p>
+          <p>Desde la raíz de práctica, <code>reference/</code> o <code>TinyPriceLab/</code>, ejecuta lo siguiente.</p>
           <pre><code class="language-shell">android skills add --project=.</code></pre>
-          <p>Al omitir un nombre y <code>--all</code>, Android CLI instala la skill base <code>android-cli</code>. La instalación de este proyecto debe producir:</p>
+          <p>Al omitir un nombre y <code>--all</code>, Android CLI instala la skill base <code>android-cli</code>. Si tu versión usa el directorio compartido de skills, comprueba esta estructura.</p>
           <pre><code class="language-text">reference/
 ├── .agents/skills/android-cli/
 │   ├── SKILL.md
@@ -386,7 +387,7 @@ gemini --version</code></pre>
           <ul class="check-list">
             <li><code>.agents/skills/android-cli/SKILL.md</code> contiene instrucciones y metadatos de Google.</li>
             <li><code>skills-lock.json</code> registra el origen <code>android/skills</code>, la ruta de la skill y su hash.</li>
-            <li>La carpeta puede versionarse para que todos los participantes utilicen el mismo procedimiento.</li>
+            <li>La carpeta <code>.agents/</code> está excluida de Git en este proyecto.</li>
           </ul>
           <aside class="callout note"><b>Una sola instalación</b><p>Si ya ejecutaste el comando y ambos archivos existen, no lo repitas. Revisa el contenido y pasa directamente a la verificación con Gemini.</p></aside>
         </section><section>
@@ -415,7 +416,7 @@ No instales ni elimines componentes sin pedirme autorización.</code></pre>
 gemini skills list</code></pre>
           <p>Antes de actualizar, revisa los cambios de <code>SKILL.md</code>, referencias y hash. No aceptes instrucciones para revelar secretos, modificar archivos ajenos al proyecto o ejecutar comandos destructivos.</p>
           <div class="checkpoint"><span>✓</span><div><b>Checkpoint de la skill</b><p><code>android --version</code> responde, existe <code>.agents/skills/android-cli/SKILL.md</code> y Gemini muestra <code>android-cli</code> en <code>/skills list</code>.</p></div></div>
-        </section></details><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>Gradle indica 9.6.0 y el dispositivo aparece como <code>device</code>. La práctica de agentes es opcional.</p></div></div>
+        </section></details><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>Gradle indica 9.6.0 y el dispositivo aparece como <code>device</code>. La práctica de agentes es opcional.</p></div></div>
       </article>
 
       <article class="lesson-page" id="step-5" data-step="5" data-title="Configurar el proyecto">
@@ -605,7 +606,7 @@ dependencies {
 &lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
     &lt;!-- The separate local runtime uses HTTP only during debug builds. --&gt;
     &lt;application android:usesCleartextTraffic="true" /&gt;
-&lt;/manifest&gt;</code></pre></details><pre><code class="language-shell">./gradlew :app:processDebugResources</code></pre><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>El procesamiento de recursos termina con BUILD SUCCESSFUL. Si falla el SDK, verifica la ruta local y la plataforma 37.</p></div></div>
+&lt;/manifest&gt;</code></pre></details><pre><code class="language-shell">./gradlew :app:processDebugResources</code></pre><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>El procesamiento de recursos termina con BUILD SUCCESSFUL. Si falla el SDK, verifica la ruta local y la plataforma 37.</p></div></div>
         </section>
       </article>
 
@@ -961,7 +962,7 @@ object DealsRepositoryProvider {
     } else {
         PreviewDealsRepository
     }
-}</code></pre></details><pre><code class="language-shell">./gradlew :app:compileDebugKotlin</code></pre><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>La capa de datos compila. La oferta de Pixel Store en la demo cuesta 329 USD y el envío gratuito se modela con importe cero.</p></div></div>
+}</code></pre></details><pre><code class="language-shell">./gradlew :app:compileDebugKotlin</code></pre><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>La capa de datos compila. La oferta de Pixel Store en la demo cuesta 329 USD y el envío gratuito se modela con importe cero.</p></div></div>
         </section>
       </article>
 
@@ -1333,7 +1334,7 @@ private fun sampleOffer(id: String) = ProductOffer(
     sourceUrl = "https://example.com/$id",
     summary = "Oferta de prueba",
     tags = listOf("Prueba"),
-)</code></pre></details><pre><code class="language-shell">./gradlew :app:testDebugUnitTest --tests "*DealsViewModelTest"</code></pre><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>Pasan siete pruebas del ViewModel, incluidas consulta vacía, error, cancelación y búsquedas superpuestas.</p></div></div>
+)</code></pre></details><pre><code class="language-shell">./gradlew :app:testDebugUnitTest --tests "*DealsViewModelTest"</code></pre><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>Pasan siete pruebas del ViewModel, incluidas consulta vacía, error, cancelación y búsquedas superpuestas.</p></div></div>
         </section>
       </article>
 
@@ -1468,6 +1469,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -1530,7 +1532,7 @@ private fun DealsSearchScreen(state: DealsUiState, onEvent: (DealsEvent) -&gt; U
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp)) {
+            Column(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 20.dp, vertical = 14.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (state.searchState !is DealsSearchState.Idle) {
                         TextButton(onClick = { onEvent(DealsEvent.BackToHome) }) {
@@ -1793,7 +1795,7 @@ private fun DealDetailScreen(offer: ProductOffer, onBack: () -&gt; Unit) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = onBack) { Text("‹  Volver", fontSize = 16.sp) }
                 Text("Detalle de oferta", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             }
@@ -1971,7 +1973,7 @@ class MainActivity : ComponentActivity() {
 
         <section>
           <h2>4. Ejecuta una prueba sin credenciales</h2>
-          <pre><code class="language-shell">./gradlew :app:installDebug -PuseLocalSearch=false</code></pre><p>Abre <b>TinyPrice</b> en el dispositivo. Toca “Nintendo Switch OLED”, abre la tarjeta de Pixel Store y vuelve a la lista. Prueba una búsqueda vacía. La variante demo funciona sin Docker, Supabase ni créditos.</p><aside class="callout info"><b>Si solo quieres generar el APK</b><p>Sustituye <code>installDebug</code> por <code>assembleDebug</code>. Encontrarás el archivo en <code>app/build/outputs/apk/debug/app-debug.apk</code>.</p></aside><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>Ves tres ofertas de ejemplo y puedes abrir el detalle de la consola de 329 USD. Si sigues sin clave, puedes ir al paso 15 y ejecutar las pruebas locales.</p></div></div>
+          <pre><code class="language-shell">./gradlew :app:installDebug -PuseLocalSearch=false</code></pre><p>El comando instala el APK. Abre <b>TinyPrice</b> desde el menú de aplicaciones del dispositivo. Toca “Nintendo Switch OLED”, abre la tarjeta de Pixel Store y vuelve a la lista. Prueba una búsqueda vacía. La variante demo funciona sin Docker, Supabase ni créditos. Si ya instalaste TinyPrice desde otro equipo y aparece <code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code>, usa un emulador nuevo para evitar perder datos.</p><aside class="callout info"><b>Si solo quieres generar el APK</b><p>Sustituye <code>installDebug</code> por <code>assembleDebug</code>. Encontrarás el archivo en <code>app/build/outputs/apk/debug/app-debug.apk</code>.</p></aside><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>Ves tres ofertas de ejemplo y puedes abrir el detalle de la consola de 329 USD. Si sigues sin clave, puedes ir al paso 15 y ejecutar las pruebas locales.</p></div></div>
         </section>
       </article>
 
@@ -1987,7 +1989,7 @@ docker compose version
 curl --version</code></pre>
         </section><section>
           <h2>2. Identifica las direcciones</h2>
-          <p>La terminal usa <code>127.0.0.1:9000</code>. En el emulador, <code>10.0.2.2</code> apunta al equipo anfitrión. En un teléfono usaremos un túnel USB mediante <code>adb reverse</code>.</p><aside class="callout warning"><b>Solo en tu equipo</b><p>El puerto del laboratorio se publica en la interfaz de bucle local. Evita abrirlo a Internet. Los procesos de tu equipo pueden realizar búsquedas.</p></aside><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>El motor responde. Si otro servidor ocupa el puerto 9000, identifica su propietario antes de continuar.</p></div></div>
+          <p>La terminal usa <code>127.0.0.1:9000</code>. En el emulador, <code>10.0.2.2</code> apunta al equipo anfitrión. En un teléfono usaremos un túnel USB mediante <code>adb reverse</code>.</p><aside class="callout warning"><b>Solo en tu equipo</b><p>El puerto del laboratorio se publica en la interfaz de bucle local. Evita abrirlo a Internet. Los procesos de tu equipo pueden realizar búsquedas.</p></aside><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>El motor responde. Si otro servidor ocupa el puerto 9000, identifica su propietario antes de continuar.</p></div></div>
         </section>
 </div>
 <div data-route="nube" hidden>
@@ -2001,7 +2003,7 @@ curl --version</code></pre>
             <div>
               <span class="referral-label">SUPABASE CLOUD</span>
               <h3>Create a new account</h3>
-              <p>Abre el registro oficial y utiliza exclusivamente los campos <b>Email</b> y <b>Password</b>.</p>
+              <p>Si tienes una cuenta, inicia sesión con tu método habitual. Para crear una por correo, sigue el ejemplo de abajo.</p>
             </div>
             <a class="referral-button supabase-signup-button" href="https://supabase.com/dashboard/sign-up" target="_blank" rel="noreferrer">Crear cuenta en Supabase ↗</a>
           </div>
@@ -2009,18 +2011,11 @@ curl --version</code></pre>
         </section><section>
           <h2>2. Completa Email y Password</h2>
           <ol class="flow-list signup-flow">
-            <li><span>1</span><div><b>Localiza el formulario</b><p>Ignora <b>Continue with GitHub</b>, <b>Continue with ChatGPT</b> y <b>Continue with SSO</b>. Baja hasta la separación <i>or</i>.</p></div></li>
+            <li><span>1</span><div><b>Localiza el formulario</b><p>Si eliges el registro por correo, busca los campos Email y Password debajo de las opciones de acceso.</p></div></li>
             <li><span>2</span><div><b>Escribe tu correo</b><p>En <b>Email</b>, introduce una dirección personal a la que puedas acceder durante el laboratorio.</p></div></li>
             <li><span>3</span><div><b>Crea una contraseña</b><p>En <b>Password</b>, utiliza una contraseña nueva y única. Lo recomendable es generarla y guardarla con un gestor de contraseñas.</p></div></li>
             <li><span>4</span><div><b>Revisa los requisitos</b><p>El indicador debe confirmar todos los requisitos antes de habilitar el botón <b>Sign up</b>.</p></div></li>
           </ol>
-          <div class="password-rules" aria-label="Requisitos de contraseña de Supabase">
-            <div><span>✓</span>Mayúscula</div>
-            <div><span>✓</span>Minúscula</div>
-            <div><span>✓</span>Número</div>
-            <div><span>✓</span>Carácter especial</div>
-            <div><span>✓</span>8 caracteres o más</div>
-          </div>
           <aside class="callout warning"><b>No reutilices contraseñas</b><p>La contraseña del Dashboard protege proyectos, secretos y despliegues. No uses la misma contraseña de tu correo y no la guardes en el repositorio.</p></aside>
         </section><section>
           <h2>3. Envía el registro y confirma el correo</h2>
@@ -2041,7 +2036,7 @@ curl --version</code></pre>
             <li>Completa únicamente los datos iniciales que solicite Supabase.</li>
             <li>Confirma que puedes ver el Dashboard y la sección de organizaciones.</li>
           </ol>
-          <div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>Puedes cerrar sesión y volver a entrar con correo y contraseña. Ya tienes acceso al Dashboard; en el siguiente paso crearás el proyecto remoto de TinyPrice.</p></div></div>
+          <div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>Puedes cerrar sesión y volver a entrar con correo y contraseña. Ya tienes acceso al Dashboard; en el siguiente paso crearás el proyecto remoto de TinyPrice.</p></div></div>
         </section><section>
           <h2>Referencia oficial</h2>
           <p>La documentación de plataforma confirma que el Dashboard es el punto de entrada para crear y administrar proyectos alojados: <a href="https://supabase.com/docs/guides/platform" target="_blank" rel="noreferrer">Supabase Platform</a>.</p>
@@ -2080,7 +2075,7 @@ REPO=tinyprice-lab
 SA="tinyprice-run@$PROJECT_ID.iam.gserviceaccount.com"
 IMAGE="$REGION-docker.pkg.dev/$PROJECT_ID/$REPO/tinyprice:v1"
 gcloud projects describe "$PROJECT_ID" --format="table(projectId,name,lifecycleState)"</code></pre>
-          <div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>Ves el ID esperado y el estado ACTIVE. El presupuesto de la cuenta incluye este proyecto y sabes a quién llegan las alertas.</p></div></div>
+          <div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>Ves el ID esperado y el estado ACTIVE. El presupuesto de la cuenta incluye este proyecto y sabes a quién llegan las alertas.</p></div></div>
         </section>
 </div>
       </article>
@@ -2112,7 +2107,7 @@ docker compose -f docker-compose.edge-functions.yml pull</code></pre>
 TINYFISH_API_KEY=
 # Number of product pages verified by TinyFish Agent per search (1-6).
 # A higher value can improve coverage but also increases latency and Agent usage.
-TINYFISH_AGENT_MAX_CANDIDATES=4</code></pre></details><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>La validación termina sin errores, Docker tiene la imagen y Git imprime la ruta privada.</p></div></div>
+TINYFISH_AGENT_MAX_CANDIDATES=4</code></pre></details><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>La validación termina sin errores, Docker tiene la imagen y Git imprime la ruta privada.</p></div></div>
         </section>
 </div>
 <div data-route="nube" hidden>
@@ -2147,7 +2142,7 @@ printf "%s\n" "$PROJECT_REF"</code></pre><details class="source"><summary>supaba
 
 # The hosted entry point checks X-Lab-Token before it calls TinyFish.
 [functions.search-products]
-verify_jwt = false</code></pre></details><aside class="callout warning"><b>Control de acceso</b><p>El laboratorio desactiva la verificación JWT del gateway para usar un código temporal propio. Despliega únicamente la función protegida que aparece en el paso 12.</p></aside><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>La CLI muestra tu proyecto y su identificador coincide con el valor de PROJECT_REF.</p></div></div>
+verify_jwt = false</code></pre></details><aside class="callout warning"><b>Control de acceso</b><p>El laboratorio desactiva la verificación JWT del gateway para usar un código temporal propio. Despliega únicamente la función protegida que aparece en el paso 12.</p></aside><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>La CLI muestra tu proyecto y su identificador coincide con el valor de PROJECT_REF.</p></div></div>
         </section>
 </div>
 <div data-route="google" hidden>
@@ -2171,14 +2166,14 @@ gcloud iam service-accounts create tinyprice-run \
 <p>Comprueba que la versión 1 de cada secreto está habilitada. Si creas una versión nueva, actualiza el número de versión al desplegar. Usa valores distintos y no los pegues en la terminal, en Gradle ni en el Dockerfile.</p>
         </section><section>
           <h2>3. Limita los permisos</h2>
-          <p>Concede acceso de lectura únicamente sobre estos dos secretos a la cuenta de ejecución. La propagación de permisos puede tardar unos minutos.</p>
+          <p>Concede acceso de lectura únicamente sobre estos dos secretos a la cuenta de ejecución. La propagación de permisos puede tardar unos minutos. Si el acceso todavía falla, confirma que la cuenta de ejecución es la misma de <code>SA</code> y que la versión 1 está habilitada.</p>
           <pre><code class="language-shell">for SECRET in tinyprice-api tinyprice-lab-token; do
   gcloud secrets add-iam-policy-binding "$SECRET" \
     --member="serviceAccount:$SA" --role=roles/secretmanager.secretAccessor \
     --project="$PROJECT_ID"
 done
 gcloud secrets list --project="$PROJECT_ID" --filter="name:tinyprice"</code></pre>
-          <div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>Ves los dos nombres. En Permisos de cada secreto aparece la cuenta tinyprice-run con acceso de lectura. Los valores no se han incluido en ningún archivo.</p></div></div>
+          <div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>Ves los dos nombres. En Permisos de cada secreto aparece la cuenta tinyprice-run con acceso de lectura. Los valores no se han incluido en ningún archivo.</p></div></div>
         </section>
 </div>
       </article>
@@ -2743,7 +2738,7 @@ Deno.test("Cloud Run comprueba ruta, acceso y consulta sin llamadas externas", a
 
         <section>
           <h2>3. Anticipa el resultado</h2>
-          <p>Si hay fuentes pero todas las verificaciones fallan, la función devuelve 502. Si se descartan los productos por no coincidir, puede devolver 200 con una lista vacía. El límite temporal de 20 búsquedas por minuto se mantiene en memoria por instancia.</p><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>Localiza la línea que lee TINYFISH_API_KEY del entorno. Android nunca envía esa clave.</p></div></div>
+          <p>Si hay fuentes pero todas las verificaciones fallan, la función devuelve 502. Si se descartan los productos por no coincidir, puede devolver 200 con una lista vacía. El límite temporal de 20 búsquedas por minuto se mantiene en memoria por instancia.</p><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>Localiza la línea que lee TINYFISH_API_KEY del entorno. Android nunca envía esa clave.</p></div></div>
         </section>
       </article>
 
@@ -2756,13 +2751,15 @@ Deno.test("Cloud Run comprueba ruta, acceso y consulta sin llamadas externas", a
           <h2>1. Arranca sin consumir créditos</h2>
           <pre><code class="language-shell">docker compose -f docker-compose.edge-functions.yml up -d --force-recreate
 docker compose -f docker-compose.edge-functions.yml ps
-curl -i http://127.0.0.1:9000/health</code></pre><p>Espera a que responda 200 con <code>status: ok</code>. Si tarda, repite solo curl. Esta comprobación indica que el servidor arrancó.</p><pre><code class="language-shell">curl -sS -i --max-time 80 "http://127.0.0.1:9000/search-products" \
+curl -i --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:9000/health</code></pre><p>Espera a que responda 200 con <code>status: ok</code>. Si tarda, repite solo curl. Esta comprobación indica que el servidor arrancó.</p><pre><code class="language-shell">curl -sS -i --max-time 80 "http://127.0.0.1:9000/search-products" \
   -H "Content-Type: application/json" \
-  --data '{"query":"x"}'</code></pre><p>Una consulta de una letra debe devolver HTTP 400.</p>
+  --data '{"query":"x"}'</code></pre><p>Una consulta de una letra debe devolver HTTP 400. Así verificas la validación antes de gastar créditos.</p>
         </section><section>
           <h2>2. Configura el servidor</h2>
-          <pre><code class="language-shell">git check-ignore supabase/.env.local &amp;&amp; cp -n supabase/.env.local.example supabase/.env.local</code></pre><p>Si el archivo ya existía, consérvalo. Ábrelo en el editor y escribe tu clave después de <code>TINYFISH_API_KEY=</code>. Ajusta <code>TINYFISH_AGENT_MAX_CANDIDATES</code> a 2 para comenzar. Guarda y recrea el contenedor.</p><pre><code class="language-shell">docker compose -f docker-compose.edge-functions.yml up -d --force-recreate
-curl -sS http://127.0.0.1:9000/health</code></pre>
+          <pre><code class="language-shell">git check-ignore supabase/.env.local &amp;&amp; {
+  test -f supabase/.env.local || cp supabase/.env.local.example supabase/.env.local
+}</code></pre><p>Si el archivo ya existía, consérvalo. Ábrelo en el editor y escribe tu clave después de <code>TINYFISH_API_KEY=</code>. Ajusta <code>TINYFISH_AGENT_MAX_CANDIDATES</code> a 2 para comenzar. Guarda y recrea el contenedor. Si la primera verificación se adelanta al arranque, espera unos segundos y repite únicamente la línea de curl hasta ver <code>status</code> con valor <code>ok</code>.</p><pre><code class="language-shell">docker compose -f docker-compose.edge-functions.yml up -d --force-recreate
+curl -sS --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:9000/health</code></pre>
         </section><section>
           <h2>3. Prueba una búsqueda real</h2>
           <aside class="callout warning"><b>Uso de créditos</b><p>Esta consulta puede iniciar dos verificaciones de Agent. Evita repetirla mientras se procesa.</p></aside><pre><code class="language-shell">curl -sS -i --max-time 80 "http://127.0.0.1:9000/search-products" \
@@ -2779,15 +2776,12 @@ curl -sS http://127.0.0.1:9000/health</code></pre>
           <ol><li>Guarda tu clave personal como <code>TINYFISH_API_KEY</code>.</li><li>Configura <code>TINYFISH_AGENT_MAX_CANDIDATES</code> con valor 2.</li><li>En tu gestor de contraseñas genera un valor aleatorio de 32 caracteres usando solo <code>0123456789abcdef</code>. Guárdalo como <code>LAB_ACCESS_TOKEN</code> en Supabase y en tu gestor. Lo necesitarás al abrir la app.</li></ol><aside class="callout danger"><b>Acceso de práctica</b><p>No uses la contraseña de Supabase, una clave de servicio ni la clave de TinyFish como código. Cada estudiante debe tener su propio proyecto.</p></aside>
         </section><section>
           <h2>2. Despliega únicamente search-products</h2>
-          <p>Verifica el identificador antes de ejecutar. <code>--use-api</code> permite empaquetar en el servidor. Revisa el estado de la función en el Dashboard.</p><pre><code class="language-shell">printf "%s\n" "$PROJECT_REF"
-npx --yes supabase@2.122.1 functions deploy search-products --project-ref "$PROJECT_REF" --use-api</code></pre>
+          <p>Comprueba que <code>PROJECT_REF</code> corresponde al proyecto de práctica. Si está vacío, repite la asignación del paso 11. <code>--use-api</code> permite empaquetar en el servidor. Revisa el estado de la función en el Dashboard.</p><pre><code class="language-shell">printf "%s\n" "$PROJECT_REF"</code></pre><p>Si coincide con el ID del Dashboard, ejecuta este comando desde la carpeta que contiene <code>supabase/config.toml</code>.</p><pre><code class="language-shell">npx --yes supabase@2.122.1 functions deploy search-products --project-ref "$PROJECT_REF" --use-api</code></pre>
         </section><section>
           <h2>3. Comprueba el control de acceso</h2>
           <pre><code class="language-shell">curl -sS -i --max-time 80 "https://$PROJECT_REF.supabase.co/functions/v1/search-products" \
   -H "Content-Type: application/json" \
-  --data '{"query":"x"}'</code></pre><p>Espera HTTP 401. Ahora introduce el código cuando Bash lo pida. No se mostrará al escribir. Con el código correcto y la misma consulta breve debes recibir 400. Ambos intentos evitan llamar a TinyFish.</p><pre><code class="language-shell">read -rsp "Código del laboratorio: " LAB_TOKEN
-printf "\n"
-curl -sS -i --max-time 80 "https://$PROJECT_REF.supabase.co/functions/v1/search-products" \
+  --data '{"query":"x"}'</code></pre><p>Espera HTTP 401. Ahora introduce el código cuando Bash lo pida. No se mostrará al escribir. Con el código correcto y la misma consulta breve debes recibir 400. Ambos intentos evitan llamar a TinyFish.</p><pre><code class="language-shell">read -rsp "Código del laboratorio: " LAB_TOKEN; printf "\n"</code></pre><p>Pulsa Intro tras escribir el código. Ejecuta el siguiente bloque en la misma ventana de Bash.</p><pre><code class="language-shell">curl -sS -i --max-time 80 "https://$PROJECT_REF.supabase.co/functions/v1/search-products" \
   -H "Content-Type: application/json" \
   -H "X-Lab-Token: $LAB_TOKEN" \
   --data '{"query":"x"}'</code></pre>
@@ -2834,9 +2828,7 @@ printf "%s\n" "$SERVICE_URL"</code></pre>
   -H "Authorization: Bearer $(gcloud auth print-identity-token)" \
   --data '{"query":"x"}'</code></pre>
           <p>Introduce ahora el código de 32 caracteres del gestor cuando Bash lo pida. No escribas la clave de TinyFish. Con la consulta corta, el resultado debe ser 400. Si recibes 503 revisa los secretos. Mantén el servicio privado hasta que estas pruebas funcionen.</p>
-          <pre><code class="language-shell">read -rsp "Código del laboratorio: " LAB_TOKEN
-printf "\n"
-curl -sS -i --max-time 90 "$SERVICE_URL/search-products" \
+          <pre><code class="language-shell">read -rsp "Código del laboratorio: " LAB_TOKEN; printf "\n"</code></pre><p>Pulsa Intro tras escribir el código. Ejecuta el siguiente bloque en la misma ventana de Bash.</p><pre><code class="language-shell">curl -sS -i --max-time 90 "$SERVICE_URL/search-products" \
   -H "Content-Type: application/json" \
   -H "X-Lab-Token: $LAB_TOKEN" \
   -H "Authorization: Bearer $(gcloud auth print-identity-token)" \
@@ -2865,7 +2857,7 @@ curl -sS -i --max-time 90 "$SERVICE_URL/search-products" \
 
         <section>
           <h2>Interpreta la respuesta</h2>
-          <p>Busca <code>offers</code> en la respuesta. Si hubo candidatos, compara <code>verification.attempted</code>, <code>verified</code>, <code>rejected</code> y <code>failed</code>. El contenido depende de las tiendas en ese momento. Una lista vacía es válida. Si recibes un error, consulta el paso 15.</p><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>El servidor rechaza consultas breves y responde a una búsqueda válida sin incluir secretos en el JSON.</p></div></div>
+          <p>Busca <code>offers</code> en la respuesta. Si hubo candidatos, compara <code>verification.attempted</code>, <code>verified</code>, <code>rejected</code> y <code>failed</code>. El contenido depende de las tiendas en ese momento. Una lista vacía es válida. Si recibes un error, consulta el paso 15.</p><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>El servidor rechaza consultas breves y responde a una búsqueda válida sin incluir secretos en el JSON.</p></div></div>
         </section>
       </article>
 
@@ -2873,7 +2865,7 @@ curl -sS -i --max-time 90 "$SERVICE_URL/search-products" \
         <span class="track-badge android">INTEGRACIÓN</span>
         <h1>Conectar Android al servidor</h1>
         <p class="lead">Cambia la fuente de datos sin modificar el modelo ni la pantalla de ofertas.</p>
-        <div class="work-context"><b>Dónde trabajar</b><p>Deja un solo dispositivo conectado. Ejecuta el comando en la raíz y abre TinyPrice desde el dispositivo al terminar.</p></div>
+        <div class="work-context"><b>Dónde trabajar</b><p>Deja un solo dispositivo conectado. Ejecuta el comando en la raíz y abre TinyPrice desde el dispositivo al terminar. Vuelve a instalar la variante elegida cada vez que cambies de servidor en la guía.</p></div>
 
         <div data-route="local">
 <section>
@@ -2904,7 +2896,7 @@ printf "%s\n" "$SERVICE_URL"</code></pre>
 
         <section>
           <h2>2. Compara los resultados</h2>
-          <ol><li>Busca un producto con modelo preciso. Observa la carga mientras se comprueban las tiendas.</li><li>Abre una tarjeta y compara importe, moneda, envío y disponibilidad con la fuente. ¿Coincide la variante?</li><li>Vuelve al listado. Prueba una consulta vacía y comprueba la validación.</li></ol><aside class="callout info"><b>Si Android Studio vuelve a la demo</b><p>El botón Run puede recompilar sin las propiedades que pasaste por terminal. Repite el comando de esta página y abre la app instalada directamente en el dispositivo.</p></aside><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>La búsqueda llega a tu servidor. Puedes distinguir una oferta verificada, una lista vacía y un error de conexión.</p></div></div>
+          <ol><li>Busca un producto con modelo preciso. Observa la carga mientras se comprueban las tiendas.</li><li>Abre una tarjeta y compara importe, moneda, envío y disponibilidad con la fuente. ¿Coincide la variante?</li><li>Vuelve al listado. Prueba una consulta vacía y comprueba la validación.</li></ol><aside class="callout info"><b>Si Android Studio vuelve a la demo</b><p>El botón Run puede recompilar sin las propiedades que pasaste por terminal. Repite el comando de esta página y abre la app instalada directamente en el dispositivo.</p></aside><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>La búsqueda llega a tu servidor. Puedes distinguir una oferta verificada, una lista vacía y un error de conexión.</p></div></div>
         </section>
       </article>
 
@@ -2916,6 +2908,7 @@ printf "%s\n" "$SERVICE_URL"</code></pre>
 
         <section>
           <h2>1. Prueba Android</h2>
+          <p>La primera ejecución necesita Internet para descargar las herramientas de prueba, incluso si trabajas con ofertas de ejemplo. Los comandos siguientes no consumen créditos de TinyFish.</p>
           <pre><code class="language-shell">./gradlew :app:testDebugUnitTest</code></pre><p>Esperamos 11 pruebas unitarias, cuatro de conversión de datos y siete del ViewModel. Revisa <code>app/build/reports/tests/testDebugUnitTest/index.html</code>.</p><details class="source"><summary>app/src/test/java/com/apps/iatinyfish/data/remote/SearchProductsDtoTest.kt</summary><pre data-file="app/src/test/java/com/apps/iatinyfish/data/remote/SearchProductsDtoTest.kt"><code class="language-kotlin">package com.apps.iatinyfish.data.remote
 
 import com.apps.iatinyfish.data.model.ProductAvailability
@@ -3014,7 +3007,7 @@ class DealsAppTest {
         composeRule.onNodeWithText("Buscar").assertIsDisplayed()
         composeRule.onNodeWithText("Nintendo Switch OLED").assertIsDisplayed()
     }
-}</code></pre></details><pre><code class="language-shell">./gradlew :app:connectedDebugAndroidTest -PuseLocalSearch=false</code></pre>
+}</code></pre></details><pre><code class="language-shell">./gradlew :app:connectedDebugAndroidTest -PuseLocalSearch=false</code></pre><p>La prueba puede desinstalar la app al terminar. Para volver a la demo, ejecuta <code>./gradlew :app:installDebug -PuseLocalSearch=false</code> y ábrela en el dispositivo. Para probar el servidor, repite la instalación del paso 14.</p>
         </section>
 
         <section>
@@ -3098,6 +3091,7 @@ Deno.test("Search y Agent descartan accesorios y ordenan precios en ambas rutas"
 
         <section>
           <h2>3. Diagnostica el problema</h2>
+          <p>Comprueba primero la variante instalada y la dirección de destino. Si usas un servicio alojado, distingue el código de acceso del laboratorio de la clave privada de TinyFish.</p>
           <div data-route="local">
 <table class="diagnostic-table"><thead><tr><th>Síntoma</th><th>Qué comprobar</th></tr></thead><tbody><tr><td>Conexión rechazada</td><td>Comprueba /health, docker compose ps con el archivo de la guía y la ruta del emulador o adb reverse.</td></tr><tr><td>HTTP 503</td><td>Revisa el nombre del secreto en .env.local y recrea el servicio.</td></tr><tr><td>Gradle no inicia</td><td>Ejecuta java -version y ./gradlew --version. Revisa JDK 25 y la ruta del SDK 37.</td></tr><tr><td>Aparece la demo</td><td>Reinstala con la propiedad de tu modalidad. Abre el APK instalado sin volver a compilar con Run.</td></tr><tr><td>HTTP 400 o 405</td><td>Envía un POST con un JSON válido y un texto de 2 a 200 caracteres.</td></tr><tr><td>HTTP 429</td><td>Espera un minuto y revisa la frecuencia de las consultas.</td></tr><tr><td>HTTP 502</td><td>Comprueba acceso a Search y Agent, cuota y tiempos de espera. No copies claves ni cuerpos completos en los registros.</td></tr><tr><td>200 sin ofertas</td><td>Revisa si hay candidatos rechazados y prueba un nombre con modelo y variante específicos.</td></tr></tbody></table><pre><code class="language-shell">docker compose -f docker-compose.edge-functions.yml ps
 docker compose -f docker-compose.edge-functions.yml logs --tail 30</code></pre>
@@ -3133,7 +3127,7 @@ resource.labels.service_name="tinyprice-lab"</code></pre>
 
         <section>
           <h2>4. Verificación manual</h2>
-          <div class="qa-grid"><label><input type="checkbox" data-qa="0"> La demo muestra tres tiendas.</label><label><input type="checkbox" data-qa="1"> Una búsqueda vacía muestra un error.</label><label><input type="checkbox" data-qa="2"> El detalle vuelve al listado.</label><label><input type="checkbox" data-qa="3"> La consulta breve devuelve 400.</label><label><input type="checkbox" data-qa="4"> La modalidad elegida responde.</label><label><input type="checkbox" data-qa="5"> No aparecen secretos en el código.</label></div><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>Puedes identificar si un error viene del cliente, del acceso al servidor o de la consulta al proveedor.</p></div></div>
+          <div class="qa-grid"><label><input type="checkbox" data-qa="0"> La demo muestra tres tiendas.</label><label><input type="checkbox" data-qa="1"> Una búsqueda vacía muestra un error.</label><label><input type="checkbox" data-qa="2"> El detalle vuelve al listado.</label><label><input type="checkbox" data-qa="3"> La consulta breve devuelve 400.</label><label><input type="checkbox" data-qa="4"> La modalidad elegida responde.</label><label><input type="checkbox" data-qa="5"> No aparecen secretos en el código.</label></div><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>Puedes identificar si un error viene del cliente, del acceso al servidor o de la consulta al proveedor.</p></div></div>
         </section>
       </article>
 
@@ -3154,10 +3148,10 @@ npx --yes supabase@2.122.1 secrets unset LAB_ACCESS_TOKEN TINYFISH_API_KEY TINYF
 unset PROJECT_REF LAB_TOKEN</code></pre>
 </div>
 <div data-route="google" hidden>
-<h3>A. Confirma el proyecto y cierra el acceso público</h3><p>Si cambiaste de terminal, recupera primero las variables del paso 10. Compara el ID, la región y los nombres con la consola. Comprueba que los recursos pertenecen a esta práctica. Si ya habías retirado el servicio, pasa al inventario de recursos restantes.</p><pre><code class="language-shell">gcloud projects describe "$PROJECT_ID" --format="table(projectId,name)"
+<h3>A. Confirma el proyecto y cierra el acceso público</h3><p>Si cambiaste de terminal, recupera primero las variables del paso 10 y vuelve a obtener <code>SERVICE_URL</code> con el comando del paso 14. Compara el ID, la región y los nombres con la consola. Comprueba que los recursos pertenecen a esta práctica. Si ya habías retirado el servicio, pasa al inventario de recursos restantes.</p><pre><code class="language-shell">gcloud projects describe "$PROJECT_ID" --format="table(projectId,name)"
 printf "%s\n" "$REGION" "$SERVICE" "$REPO" "$SA"
 gcloud run services list --project="$PROJECT_ID" --region="$REGION"</code></pre><p>Si desactivaste la comprobación IAM en el paso 13, restablécela. Verifica que una solicitud sin autorización deja de devolver 200.</p><pre><code class="language-shell">gcloud run services update "$SERVICE" --region="$REGION" \
-  --project="$PROJECT_ID" --invoker-iam-check</code></pre><pre><code class="language-shell">curl -i "$SERVICE_URL/health"</code></pre><h3>B. Retira únicamente los recursos del laboratorio</h3><aside class="callout danger"><b>Comprueba antes de confirmar</b><p>Elimina solo los recursos dedicados que tú creaste. Al borrar el repositorio se eliminan todas sus imágenes y al borrar un secreto se destruyen sus versiones. No ejecutes estos comandos en un proyecto compartido sin autorización.</p></aside><p>Ejecuta cada bloque por separado. Si el despliegue quedó incompleto, omite los pasos que no llegaste a crear. Primero elimina el servicio y sus revisiones. Las imágenes se retiran por separado.</p><pre><code class="language-shell">gcloud run services delete "$SERVICE" --region="$REGION" --project="$PROJECT_ID"</code></pre><pre><code class="language-shell">gcloud artifacts repositories delete "$REPO" --location="$REGION" --project="$PROJECT_ID"</code></pre><p>Retira los dos secretos y luego la identidad dedicada. Revoca también la clave en TinyFish si era exclusiva de la práctica.</p><pre><code class="language-shell">gcloud secrets delete tinyprice-api --project="$PROJECT_ID"
+  --project="$PROJECT_ID" --invoker-iam-check</code></pre><pre><code class="language-shell">curl -i "$SERVICE_URL/health"</code></pre><h3>B. Retira únicamente los recursos del laboratorio</h3><aside class="callout danger"><b>Comprueba antes de confirmar</b><p>Elimina solo los recursos dedicados que tú creaste. Al borrar el repositorio se eliminan todas sus imágenes y al borrar un secreto se destruyen sus versiones. No ejecutes estos comandos en un proyecto compartido sin autorización.</p></aside><p>Ejecuta cada bloque por separado. Si el despliegue quedó incompleto, omite los recursos que no llegaste a crear. Primero elimina el servicio y sus revisiones. Las imágenes se retiran por separado.</p><pre><code class="language-shell">gcloud run services delete "$SERVICE" --region="$REGION" --project="$PROJECT_ID"</code></pre><pre><code class="language-shell">gcloud artifacts repositories delete "$REPO" --location="$REGION" --project="$PROJECT_ID"</code></pre><p>Retira los dos secretos y luego la identidad dedicada. Revoca también la clave en TinyFish si era exclusiva de la práctica.</p><pre><code class="language-shell">gcloud secrets delete tinyprice-api --project="$PROJECT_ID"
 gcloud secrets delete tinyprice-lab-token --project="$PROJECT_ID"
 gcloud iam service-accounts delete "$SA" --project="$PROJECT_ID"</code></pre><h3>C. Confirma la limpieza</h3><p>Estas consultas deben finalizar sin errores. Verifica que los nombres del laboratorio ya no aparecen. Un error de permisos no demuestra que se hayan eliminado.</p><pre><code class="language-shell">gcloud run services list --region="$REGION" --project="$PROJECT_ID"
 gcloud artifacts repositories list --location="$REGION" --project="$PROJECT_ID"
@@ -3192,7 +3186,7 @@ git check-ignore supabase/.env.local local.properties</code></pre><p>En <a href=
 <li><a href="https://docs.cloud.google.com/run/docs/managing/services#delete">Cloud Run · eliminación de servicios</a></li>
 <li><a href="https://docs.tinyfish.ai/tinyagent/api/agent">TinyFish · ejecución de Agent</a></li>
 <li><a href="https://developer.android.com/develop/ui/compose/state">Android · estado en Compose</a></li>
-</ul><div class="checkpoint"><span>✓</span><div><b>Checkpoint</b><p>Otra persona puede instalar tu demo y configurar su propio servidor siguiendo la ruta elegida.</p></div></div>
+</ul><div class="checkpoint"><span>✓</span><div><b>Comprueba el resultado</b><p>Otra persona puede instalar tu demo y configurar su propio servidor siguiendo la ruta elegida.</p></div></div>
         </section>
 
         <div class="completion-card"><span class="completion-icon">✓</span><div><h2>Práctica terminada</h2><p>Conserva el informe y compara el recorrido con las otras modalidades.</p></div><button class="primary-button" id="completeCodelab">Completar codelab</button></div>
@@ -3201,7 +3195,7 @@ git check-ignore supabase/.env.local local.properties</code></pre><p>En <a href=
       <footer class="lesson-controls" aria-label="Navegación entre pasos">
         <button class="secondary-button" id="prevButton">← Anterior</button>
         <div class="control-center">
-          <label><input type="checkbox" id="doneCheckbox"> Marcar paso como completado</label>
+          <label><input type="checkbox" id="doneCheckbox"> Paso completado</label>
           <span id="stepCounter">1 / 16</span>
         </div>
         <button class="primary-button" id="nextButton">Siguiente →</button>
@@ -3209,7 +3203,9 @@ git check-ignore supabase/.env.local local.properties</code></pre><p>En <a href=
     </main>
   </div>
 
+  <footer class="site-footer"><a href="https://epanchanaf.github.io/">Edgardo Panchana ↗</a><a href="https://github.com/epanchanaf/tinyprice-codelab" target="_blank" rel="noreferrer">GitHub ↗</a></footer>
+
   <div class="toast" id="toast" role="status" aria-live="polite">Código copiado</div>
-  <script src="app.js?v=20261228g"></script>
+  <script src="app.js?v=20261228p"></script>
 </body>
 </html>
