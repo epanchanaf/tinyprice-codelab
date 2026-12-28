@@ -25,7 +25,13 @@
   const modeButtons = document.querySelectorAll("[data-mode]");
   const modeKey = "tinyprice-codelab-mode";
   const urlMode = location.protocol === "file:" ? null : new URLSearchParams(location.search).get("modo");
-  let mode = (urlMode ?? localStorage.getItem(modeKey)) === "nube" ? "nube" : "local";
+  const modes = new Map([
+    ["local", "Docker local"],
+    ["nube", "Supabase Cloud"],
+    ["google", "Google Cloud Run"],
+  ]);
+  const selectedMode = urlMode ?? localStorage.getItem(modeKey);
+  let mode = modes.has(selectedMode) ? selectedMode : "local";
 
   const saved = readState();
   const completed = new Set(saved.completed || []);
@@ -50,12 +56,11 @@
   }
 
   function displayMode() {
-    const selected = mode === "nube" ? "cloud" : "local";
     modeButtons.forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.mode === selected));
+      button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
     });
     document.querySelectorAll("[data-route]").forEach((block) => {
-      block.hidden = block.dataset.route !== selected;
+      block.hidden = block.dataset.route !== mode;
     });
     document.querySelectorAll("[data-qa]").forEach((box) => {
       box.checked = qa.has(box.dataset.qa);
@@ -64,7 +69,7 @@
   }
 
   modeButtons.forEach((button) => button.addEventListener("click", () => {
-    const nextMode = button.dataset.mode === "cloud" ? "nube" : "local";
+    const nextMode = button.dataset.mode;
     if (nextMode === mode) return;
     writeState();
     mode = nextMode;
@@ -80,8 +85,20 @@
     url.searchParams.set("modo", mode);
     if (url.protocol !== "file:") history.replaceState(null, "", url);
     showStep(currentStep, { instant: true });
-    showToast(mode === "nube" ? "Supabase Cloud" : "Docker local");
+    showToast(modes.get(mode));
   }));
+
+  const queries = document.getElementById("query-count");
+  const candidates = document.getElementById("candidate-count");
+  const estimate = document.getElementById("agent-count");
+  function estimateCalls() {
+    estimate.textContent = queries.checkValidity() && candidates.checkValidity()
+      ? String(queries.valueAsNumber * candidates.valueAsNumber)
+      : "Revisa las cantidades";
+  }
+  queries.addEventListener("input", estimateCalls);
+  candidates.addEventListener("input", estimateCalls);
+  estimateCalls();
 
   function stepFromHash() {
     const match = window.location.hash.match(/^#step-(\d+)$/);

@@ -224,7 +224,7 @@ th { background:var(--surface-soft); font-size:12px; text-transform:uppercase; l
   body { background:white;color:#222;font-size:11pt; }pre { white-space:pre-wrap;break-inside:avoid; }.hero { grid-template-columns:1fr; }.phone-preview { display:none; }
 }
 
-/* El selector permanece visible en ambas modalidades, también en pantallas pequeñas. */
+/* El selector permanece visible en las tres modalidades, también en pantallas pequeñas. */
 [hidden] { display: none !important; }
 .route-switch { display: inline-flex; flex: none; border-radius: 10px; border: 1px solid var(--line); padding: 3px; background: var(--surface-soft); }
 .route-switch button { border: 0; background: transparent; border-radius: 7px; padding: 7px 14px; cursor: pointer; color: var(--muted); font-size: 14px; font-weight: 700; }
@@ -264,4 +264,18 @@ html[data-theme="dark"] .route-switch button[aria-pressed="true"] { color: var(-
 @media (min-width: 821px) and (max-width: 1080px) {
   .split-code { grid-template-columns: minmax(0, 1fr); }
   .split-code pre { height: auto; }
+}
+
+.route-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lab-estimate input { width: 5em; margin-left: 6px; padding: 6px; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; }
+.lab-estimate output { color: var(--blue-strong); font-weight: 750; }
+@media (max-width: 1080px) {
+  .route-options { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  :root { --header-h: 104px; }
+  .topbar { padding-bottom: 46px; }
+  .route-switch { position: absolute; left: 12px; right: 12px; bottom: 7px; }
+  .route-switch button { flex: 1 0 auto; padding-inline: 4px; }
+  .brand-mark { display: grid; }
 }

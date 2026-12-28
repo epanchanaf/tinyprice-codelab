@@ -5,9 +5,14 @@ Construye un comparador de ofertas con Android, Kotlin, Compose, TinyFish Search
 | Ruta | Servidor | Requisitos adicionales |
 | --- | --- | --- |
 | [Local](https://epanchanaf.github.io/tinyprice-codelab/?modo=local#step-0) | Supabase Edge Runtime en el equipo | Docker con Compose v2.24 o posterior |
-| [Nube](https://epanchanaf.github.io/tinyprice-codelab/?modo=nube#step-0) | Edge Function en un proyecto personal | Supabase, Node.js 22 o 24 y npm |
+| [Supabase Cloud](https://epanchanaf.github.io/tinyprice-codelab/?modo=nube#step-0) | Edge Function en un proyecto personal | Supabase, Node.js 22 o 24 y npm |
+| [Google Cloud](https://epanchanaf.github.io/tinyprice-codelab/?modo=google#step-0) | Contenedor Deno en Cloud Run | Google Cloud CLI, Docker y un proyecto con facturación autorizada |
 
-Los pasos 1 a 9 son comunes. El selector **Local / Nube** adapta las instrucciones de servidor, conexión y diagnóstico. El progreso y el tema se guardan en el navegador. La app de demostración funciona sin cuenta. Las búsquedas reales requieren una clave personal de TinyFish y pueden consumir créditos.
+Los pasos 1 a 9 son comunes. El selector **Local / Supabase / Google Cloud** adapta las instrucciones de servidor, conexión y diagnóstico. El progreso y el tema se guardan en el navegador. La app de demostración funciona sin cuenta. Las búsquedas reales requieren una clave personal de TinyFish y pueden consumir créditos.
+
+### Google Cloud y control de costos
+
+Antes de desplegar, configura el [presupuesto del paso 10](https://epanchanaf.github.io/tinyprice-codelab/?modo=google#step-9). Puedes probar el contenedor sin facturación en el [paso 12](https://epanchanaf.github.io/tinyprice-codelab/?modo=google#step-11). El [paso 15](https://epanchanaf.github.io/tinyprice-codelab/?modo=google#step-14) incluye una calculadora de verificaciones de Agent. Al terminar, sigue la [lista de limpieza del paso 16](https://epanchanaf.github.io/tinyprice-codelab/?modo=google#step-15).
 
 ## Ejecutar la guía en tu equipo
 
@@ -26,6 +31,6 @@ Si vienes de [IATinyFish](https://github.com/epanchanaf/IATinyFish), ejecuta `gi
 - `index.html` contiene las lecciones y los archivos de ejemplo.
 - `app.js` gestiona la modalidad, el temario, el progreso, el tema y el portapapeles.
 - `styles.css` contiene el diseño adaptable y los estilos de impresión.
-- `reference/` contiene un proyecto Gradle completo y dos entradas de servidor con lógica compartida.
+- `reference/` contiene un proyecto Gradle completo y tres entradas de servidor con lógica compartida.
 
 GitHub Pages publica la raíz de la rama `main`. Mantén las claves, los códigos y los entornos privados fuera del repositorio. La guía nunca pide que introduzcas una credencial en el navegador del codelab.

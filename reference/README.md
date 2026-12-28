@@ -51,16 +51,38 @@ Abre la app e introduce **solo el código de laboratorio**. La app lo guarda en 
 
 La configuración de aula usa `verify_jwt = false` con un control de acceso propio. Despliega únicamente `search-products`. El enrutador `main` es exclusivo de Docker. Para producción, incorpora autenticación por usuario, cuotas y límites compartidos.
 
+## 2C. [Google Cloud Run](https://epanchanaf.github.io/tinyprice-codelab/?modo=google#step-9)
+
+El servidor Deno usa la lógica común de Search y Agent. Esta modalidad no necesita una cuenta de Supabase. Para comprobar el contenedor sin configurar un proyecto en Google Cloud, ejecuta lo siguiente desde esta carpeta.
+
+```bash
+docker build --platform linux/amd64 -f google-cloud/Dockerfile -t tinyprice-local:lab .
+docker run --rm -p 127.0.0.1:9080:8181 -e PORT=8181 tinyprice-local:lab
+```
+
+Desde otra terminal, comprueba que `curl -i http://127.0.0.1:9080/health` devuelve 200. Detén el contenedor con Ctrl+C. El [paso 12](https://epanchanaf.github.io/tinyprice-codelab/?modo=google#step-11) incluye también una prueba de acceso sin red.
+
+1. Prepara un proyecto exclusivo, con facturación autorizada y alertas. Un presupuesto de alertas no detiene el consumo y TinyFish se factura por separado.
+2. En el [paso 11](https://epanchanaf.github.io/tinyprice-codelab/?modo=google#step-10), crea el repositorio en Artifact Registry, la identidad de ejecución y los secretos `tinyprice-api` y `tinyprice-lab-token`. El segundo es un código aleatorio de 32 caracteres hexadecimales en minúscula.
+3. Sigue el [paso 13](https://epanchanaf.github.io/tinyprice-codelab/?modo=google#step-12) para subir la imagen, desplegar en privado y verificar IAM y el código. Abre el acceso a Android únicamente durante la práctica y si la política de tu proyecto lo permite.
+4. Usa la URL HTTPS del servicio en `SERVICE_URL`, sin añadir la ruta de búsqueda. La app recibe el código del laboratorio al abrirse.
+
+```bash
+./gradlew :app:installDebug -PcloudRunUrl="$SERVICE_URL"
+```
+
+5. Revisa métricas, cuota de TinyFish y facturación. Sigue el [paso 16](https://epanchanaf.github.io/tinyprice-codelab/?modo=google#step-15) para restablecer IAM, borrar el servicio, las imágenes del repositorio dedicado, los secretos y la cuenta de ejecución. Verifica el inventario y vuelve a comprobar los cargos cuando se actualice el informe.
+
 ## 3. Verificar
 
 ```bash
 ./gradlew :app:testDebugUnitTest
 docker compose -f docker-compose.edge-functions.yml config --quiet
-deno test --allow-env=LAB_ACCESS_TOKEN,TINYFISH_API_KEY,TINYFISH_AGENT_MAX_CANDIDATES tests/
+deno test --allow-env=LAB_ACCESS_TOKEN,TINYFISH_API_KEY,TINYFISH_AGENT_MAX_CANDIDATES tests/ google-cloud/server_test.ts
 ```
 
 La segunda comprobación requiere Docker Compose y la tercera usa Deno 2 con respuestas simuladas. Con un dispositivo conectado puedes ejecutar `./gradlew :app:connectedDebugAndroidTest -PuseLocalSearch=false`.
 
-Las dos entradas comparten [la búsqueda y la verificación de ofertas](supabase/functions/_shared/search-products.ts). Las tiendas, el stock y los precios reales pueden cambiar. La demo y las pruebas usan datos controlados.
+Las tres entradas comparten [la búsqueda y la verificación de ofertas](supabase/functions/_shared/search-products.ts). Las tiendas, el stock y los precios reales pueden cambiar. La demo y las pruebas usan datos controlados.
 
 El código propio de la app de referencia se distribuye bajo la [licencia MIT](LICENSE).

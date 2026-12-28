@@ -9,6 +9,14 @@ if (cloudProjectRef != null) {
         "cloudProjectRef debe ser el identificador de 20 caracteres de tu proyecto Supabase."
     }
 }
+val cloudRunUrl = providers.gradleProperty("cloudRunUrl").orNull
+if (cloudRunUrl != null) {
+    require(cloudProjectRef == null) { "Elige Supabase o Google Cloud." }
+    require(Regex("""https://[a-z0-9-]+(?:[.][a-z0-9-]+)*[.]run[.]app/?""").matches(cloudRunUrl)) {
+        "Usa la URL HTTPS de Cloud Run sin la ruta /search-products."
+    }
+}
+val hostedUrl = cloudRunUrl ?: cloudProjectRef?.let { "https://$it.supabase.co/functions/v1/" }
 val localEdgeUrl = providers.gradleProperty("localEdgeUrl")
     .orElse("http://10.0.2.2:9000")
     .get()
@@ -38,12 +46,11 @@ android {
 
     buildTypes {
         debug {
-            if (cloudProjectRef != null) {
-                val url = "https://$cloudProjectRef.supabase.co/functions/v1/"
-                buildConfigField("String", "EDGE_RUNTIME_BASE_URL", "\"$url\"")
+            if (hostedUrl != null) {
+                buildConfigField("String", "EDGE_RUNTIME_BASE_URL", "\"${hostedUrl}\"")
             }
-            buildConfigField("boolean", "USE_CLOUD", (cloudProjectRef != null).toString())
-            buildConfigField("boolean", "USE_REMOTE_DEALS", (useLocalSearch || cloudProjectRef != null).toString())
+            buildConfigField("boolean", "USE_CLOUD", (hostedUrl != null).toString())
+            buildConfigField("boolean", "USE_REMOTE_DEALS", (useLocalSearch || hostedUrl != null).toString())
         }
         release {
             optimization {

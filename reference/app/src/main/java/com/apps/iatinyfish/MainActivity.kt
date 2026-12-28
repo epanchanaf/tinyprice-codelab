@@ -36,7 +36,7 @@ class MainActivity : ComponentActivity() {
                     var code by remember { mutableStateOf("") }
                     AlertDialog(
                         onDismissRequest = { finish() },
-                        title = { Text("Acceso a Supabase Cloud") },
+                        title = { Text("Acceso al laboratorio en la nube") },
                         text = {
                             OutlinedTextField(
                                 value = code,
