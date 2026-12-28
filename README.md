@@ -31,7 +31,7 @@ Si vienes de [IATinyFish](https://github.com/epanchanaf/IATinyFish), ejecuta `gi
 - `index.html` contiene las lecciones y los archivos de ejemplo.
 - `app.js` gestiona la modalidad, el temario, el progreso, el tema y el portapapeles.
 - `styles.css` contiene el diseño adaptable y los estilos de impresión.
-- `assets/` incluye la captura de la demo y las fuentes Manrope y DM Mono con sus licencias.
+- `assets/` incluye las ilustraciones SVG originales, la captura de la demo y las fuentes locales con sus licencias. La interfaz usa Google Sans variable, con Manrope como alternativa y DM Mono para el código.
 - `reference/` contiene un proyecto Gradle completo y tres entradas de servidor con lógica compartida.
 
 Antes de publicar, ejecuta `python3 scripts/verify_codelab.py` desde la raíz del codelab con Python 3.9 o superior y Bash. Comprueba el orden del temario, compara los bloques de archivo con `reference/` y revisa la sintaxis de los comandos sin ejecutarlos. Para validar el comportamiento, sigue las pruebas del paso 15 en cada modalidad.

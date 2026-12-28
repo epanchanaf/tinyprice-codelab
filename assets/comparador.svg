@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="283" cy="253" r="213" fill="#E2EEFF"/>
+  <path d="M61 365c-65-32 7-103 111-150 140-63 318-80 349-41 28 35-53 111-169 161C223 390 83 402 61 365Z" stroke="#8AB4F8" stroke-width="3" stroke-dasharray="9 11"/>
+  <path d="M56 286c-37-19-31-56-5-54 32 3 27 57-2 84-12 11-25 15-37 16" stroke="#4285F4" stroke-width="8"/>
+  <circle cx="475" cy="265" r="9" fill="#EA4335"/>
+  <circle cx="151" cy="40" r="7" fill="#34A853"/>
+  <circle cx="101" cy="438" r="10" fill="#FBBC04"/>
+  <g transform="rotate(9 280 250)">
+    <!-- Phone and search field -->
+    <rect x="163" y="44" width="237" height="422" rx="40" fill="#4285F4"/>
+    <rect x="155" y="36" width="237" height="422" rx="40" fill="#202124"/>
+    <rect x="165" y="46" width="217" height="402" rx="31" fill="white"/>
+    <circle cx="273" cy="61" r="5" fill="#202124"/>
+    <rect x="182" y="79" width="183" height="35" rx="17.5" fill="#E9F2FF"/>
+    <g stroke="#0B57D0" stroke-width="3"><circle cx="201" cy="95" r="6"/><path d="m206 100 5 5"/></g>
+    <path d="M227 97h77" stroke="#A8C7FA" stroke-width="6"/>
+    <circle cx="346" cy="96" r="10" fill="#4285F4"/>
+    <!-- Product -->
+    <rect x="182" y="126" width="183" height="122" rx="20" fill="#F0E9FF"/>
+    <g transform="rotate(-16 273 187)">
+      <rect x="198" y="153" width="151" height="70" rx="17" fill="#202124"/>
+      <rect x="226" y="160" width="95" height="56" rx="4" fill="#A8C7FA"/>
+      <circle cx="294" cy="176" r="10" fill="#FFF3D6"/>
+      <path d="m226 200 25-25 18 19 10-9 31 31h-80q-4 0-4-4Z" fill="#34A853"/>
+      <path d="m254 216 41-28 26 17v7q0 4-4 4Z" fill="#137333"/>
+      <path d="M219 153h-5q-17 0-17 17v36q0 17 17 17h5Z" fill="#4285F4"/>
+      <path d="M328 153h5q17 0 17 17v36q0 17-17 17h-5Z" fill="#EA4335"/>
+      <circle cx="209" cy="173" r="6" fill="#202124"/>
+      <circle cx="338" cy="203" r="6" fill="#202124"/>
+      <path d="M205 197h8m-4-4v8m125-24h8m-4-4v8" stroke="#202124" stroke-width="3"/>
+    </g>
+    <!-- Three offers -->
+    <rect x="182" y="263" width="183" height="48" rx="14" fill="#DFF5E7"/>
+    <circle cx="204" cy="287" r="10" fill="#34A853"/>
+    <circle cx="204" cy="340" r="10" fill="#FBBC04"/>
+    <circle cx="204" cy="391" r="10" fill="#EA4335"/>
+    <path d="M229 287h58" stroke="#137333" stroke-width="10"/>
+    <path d="M229 340h81m-81 51h103" stroke="#BDC1C6" stroke-width="10"/>
+    <path d="M190 365h167" stroke="#DEE1E5" stroke-width="2"/>
+    <path d="M245 435h57" stroke="#202124" stroke-width="4"/>
+  </g>
+  <!-- Floating price tag -->
+  <g transform="translate(40 112) rotate(-24 76 47)">
+    <path d="M126 48c63 6 67-52 42-53-24-1-19 48-42 53" stroke="#202124" stroke-width="6"/>
+    <path d="M15 0h82q7 0 13 6l35 33q8 8 0 16l-35 33q-6 6-13 6H15Q0 94 0 79V15Q0 0 15 0Z" fill="#EA4335"/>
+    <circle cx="119" cy="47" r="8" fill="#fff"/>
+    <path d="M68 31c-5-9-28-8-28 4 0 15 29 6 29 23 0 13-25 15-31 3m16-44v8m0 44v8" stroke="white" stroke-width="8"/>
+  </g>
+  <!-- Magnifier and verified offer -->
+  <path d="m436 383 64 63" stroke="#202124" stroke-width="25"/>
+  <path d="m462 409 44 44" stroke="#0B57D0" stroke-width="36"/>
+  <circle cx="389" cy="337" r="79" fill="#fff" stroke="#0B57D0" stroke-width="16"/>
+  <path d="M331 337a58 58 0 0 1 58-58" stroke="#D3E3FD" stroke-width="9"/>
+  <path d="m355 339 23 22 47-50" stroke="#34A853" stroke-width="16"/>
+  <path d="M469 38v80m-40-40h80m-68-28 56 56m0-56-56 56" stroke="#FBBC04" stroke-width="13"/>
+  <path d="M500 197q3 29 30 32-27 3-30 32-3-29-30-32 27-3 30-32Z" fill="#4285F4"/>
+  <path d="M87 319q5 35 39 40-34 5-39 40-5-35-39-40 34-5 39-40Z" fill="#34A853"/>
+</svg>

@@ -22,6 +22,7 @@
   let currentStep = 0;
   let toastTimer;
 
+  const mobileMode = document.getElementById("mobileMode");
   const modeButtons = document.querySelectorAll("[data-mode]");
   const modeKey = "tinyprice-codelab-mode";
   const urlMode = location.protocol === "file:" ? null : new URLSearchParams(location.search).get("modo");
@@ -63,6 +64,7 @@
   }
 
   function displayMode() {
+    mobileMode.value = mode;
     modeButtons.forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
     });
@@ -76,7 +78,11 @@
   }
 
   modeButtons.forEach((button) => button.addEventListener("click", () => {
-    const nextMode = button.dataset.mode;
+    selectMode(button.dataset.mode, Boolean(button.closest(".route-options")));
+  }));
+  mobileMode.addEventListener("change", () => selectMode(mobileMode.value));
+
+  function selectMode(nextMode, keepScroll = false) {
     if (nextMode === mode) return;
     writeState();
     mode = nextMode;
@@ -91,9 +97,9 @@
     const url = new URL(location.href);
     url.searchParams.set("modo", mode);
     if (url.protocol !== "file:") history.replaceState(null, "", url);
-    showStep(currentStep, { instant: true, keepScroll: button.closest(".route-options") !== null });
+    showStep(currentStep, { instant: true, keepScroll });
     showToast(modes.get(mode));
-  }));
+  }
 
   const queries = document.getElementById("query-count");
   const candidates = document.getElementById("candidate-count");
@@ -281,8 +287,9 @@
   const preferredTheme = getSetting("tinyprice-theme") || saved.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
-    themeButton.textContent = theme === "dark" ? "Modo claro" : "Modo oscuro";
-    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#111b18" : "#f5f4ee";
+    themeButton.title = theme === "dark" ? "Modo claro" : "Modo oscuro";
+    themeButton.setAttribute("aria-label", themeButton.title);
+    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#131416" : "#ffffff";
   }
   applyTheme(preferredTheme);
   themeButton.addEventListener("click", () => {

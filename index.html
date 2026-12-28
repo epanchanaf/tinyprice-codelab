@@ -4,28 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Codelab paso a paso para crear TinyPrice con Android, Jetpack Compose, TinyFish y un servidor local, Supabase Cloud o Google Cloud Run.">
-  <meta name="theme-color" content="#f5f4ee">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem("tinyprice-theme"); } catch {}
+      const dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      document.querySelector('meta[name="theme-color"]').content = dark ? "#131416" : "#ffffff";
+    })();
+  </script>
   <title>TinyPrice · Codelab de Android por Edgardo Panchana</title>
-  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/google-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261228p">
+  <link rel="stylesheet" href="styles.css?v=20261228m3">
 </head>
 <body class="is-intro">
   <a class="skip-link" href="#lesson-content">Saltar al contenido</a>
   <header class="topbar">
     <div class="header-row">
-      <div class="identity">
-        <a class="monogram" href="https://epanchanaf.github.io/" aria-label="Perfil de Edgardo Panchana">EP<span>.</span></a>
-        <a class="brand" href="#step-0" data-step-link="0" aria-label="Ir al inicio del codelab">TinyPrice</a>
-      </div>
+      <a class="brand" href="#step-0" data-step-link="0" aria-label="Ir al inicio del codelab TinyPrice">
+        <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36">
+          <path fill="#8AB4F8" d="M3 3h15l15 15-15 15L3 18Z"/>
+          <path fill="#0B57D0" d="M14 3h16q3 0 3 3v16L20 35a2 2 0 0 1-3 0L1 19a2 2 0 0 1 0-3Z"/>
+          <circle cx="25" cy="11" r="3.5" fill="white"/>
+          <path d="m10 18 5 5 8-8" stroke="white" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>TinyPrice
+      </a>
+      <label class="compact-route">
+        <select id="mobileMode" aria-label="Modalidad del laboratorio">
+          <option value="local">Local</option>
+          <option value="nube">Supabase</option>
+          <option value="google">Google Cloud</option>
+        </select>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
       <div class="route-switch" role="group" aria-label="Modalidad del laboratorio">
         <button type="button" data-mode="local" aria-pressed="true">Local</button>
         <button type="button" data-mode="nube" aria-pressed="false">Supabase</button>
         <button type="button" data-mode="google" aria-pressed="false">Google Cloud</button>
       </div>
       <div class="topbar-actions">
-        <button class="menu-button" id="menuButton" aria-label="Abrir temario" aria-expanded="false" aria-controls="lessonNav"><span aria-hidden="true">☰</span> Temario</button>
-        <button class="theme-toggle" id="themeButton">Modo oscuro</button>
+        <button class="menu-button" id="menuButton" aria-label="Abrir temario" aria-expanded="false" aria-controls="lessonNav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Temario</span></button>
+        <button class="theme-toggle" id="themeButton" aria-label="Modo oscuro"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
       </div>
     </div>
   </header>
@@ -35,7 +56,7 @@
   <div class="app-shell">
     <aside class="lesson-nav" id="lessonNav" aria-label="Pasos del codelab">
       <div class="nav-summary">
-        <div class="nav-title"><p class="eyebrow">Tu progreso</p><button type="button" id="closeNav" aria-label="Cerrar temario">×</button></div>
+        <div class="nav-title"><p class="eyebrow">Tu progreso</p><button type="button" id="closeNav" aria-label="Cerrar temario"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="progress-copy"><strong id="progressLabel">Paso 1 de 16</strong><span id="progressPercent">0%</span></div>
       </div>
 
@@ -69,17 +90,18 @@
       <article class="lesson-page active" id="step-0" data-step="0" data-title="Antes de comenzar">
         <div class="hero">
           <div class="hero-copy">
-            <div class="hero-meta"><span>16 pasos</span><span>2 h 50 min aprox.</span></div>
-            <p class="eyebrow">Codelab de Android · 5.º nivel</p>
+            <p class="eyebrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg>Codelab de Android · 5.º nivel</p>
             <h1>Construye<br><em>TinyPrice.</em></h1>
             <p class="lead">Crea una app que compara precios con Jetpack Compose y TinyFish. Empieza con tres ofertas de ejemplo y conecta el servidor que elijas.</p>
+            <div class="hero-meta"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg>16 pasos</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2"/></svg>2 h 50 min aprox.</span></div>
             <div class="hero-actions">
-              <button type="button" class="primary-button" id="startLab">Empezar el codelab <span aria-hidden="true">→</span></button>
-              <a href="https://github.com/epanchanaf/tinyprice-codelab/tree/main/reference" target="_blank" rel="noreferrer">Ver código ↗</a>
+              <button type="button" class="primary-button" id="startLab">Empezar el codelab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+              <a href="https://github.com/epanchanaf/tinyprice-codelab/tree/main/reference" class="icon-button" target="_blank" rel="noreferrer" aria-label="Ver código en GitHub" title="Ver código en GitHub"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></a>
+              <a class="icon-button" href="assets/tinyprice.png" target="_blank" rel="noreferrer" aria-label="Ver captura de la app" title="Ver captura de la app"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2V4q0-2 2-2ZM11 18h2"/></svg></a>
             </div>
           </div>
           <figure class="app-art">
-            <div class="device"><img src="assets/tinyprice.png" alt="TinyPrice en el emulador de Android con la búsqueda Nintendo Switch OLED" width="1080" height="2400"></div>
+            <img src="assets/comparador.svg" width="560" height="500" alt="Un teléfono compara tres precios de una consola y una lupa señala la mejor oferta.">
           </figure>
         </div>
 
@@ -89,9 +111,9 @@
           <h2 tabindex="-1">Elige dónde ejecutar tu servidor.</h2>
           <p>Los nueve primeros pasos son comunes. Selecciona una ruta para adaptar la instalación, las pruebas y la limpieza de recursos a partir del paso 10.</p>
           <div class="route-options" role="group" aria-label="Elegir servidor">
-            <button type="button" data-mode="local" aria-pressed="true"><span>01</span><strong>Docker local</strong>Ejecuta el servidor en tu equipo y conecta un emulador o teléfono por USB.</button>
-            <button type="button" data-mode="nube" aria-pressed="false"><span>02</span><strong>Supabase Cloud</strong>Despliega una función HTTPS en tu propio proyecto con Node.js y la CLI de Supabase.</button>
-            <button type="button" data-mode="google" aria-pressed="false"><span>03</span><strong>Google Cloud Run</strong>Publica un contenedor, administra permisos y controla el costo de la práctica.</button>
+            <button type="button" data-mode="local" aria-pressed="true"><span class="route-art"><img src="assets/local.svg" width="300" height="144" alt=""/><span class="choice"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></span><strong>Docker local</strong>Ejecuta el servidor en tu equipo y conecta un emulador o teléfono por USB.</button>
+            <button type="button" data-mode="nube" aria-pressed="false"><span class="route-art"><img src="assets/nube.svg" width="300" height="144" alt=""/><span class="choice"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></span><strong>Supabase Cloud</strong>Despliega una función HTTPS en tu propio proyecto con Node.js y la CLI de Supabase.</button>
+            <button type="button" data-mode="google" aria-pressed="false"><span class="route-art"><img src="assets/google.svg" width="300" height="144" alt=""/><span class="choice"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></span><strong>Google Cloud Run</strong>Publica un contenedor, administra permisos y controla el costo de la práctica.</button>
           </div>
 <div data-route="local">
 <aside class="callout info"><b>Modalidad seleccionada · Local</b><p>Usarás el puerto 9000 del equipo. Las búsquedas reales sí necesitan Internet y una clave de TinyFish.</p></aside>
@@ -3206,6 +3228,6 @@ git check-ignore supabase/.env.local local.properties</code></pre><p>En <a href=
   <footer class="site-footer"><a href="https://epanchanaf.github.io/">Edgardo Panchana ↗</a><a href="https://github.com/epanchanaf/tinyprice-codelab" target="_blank" rel="noreferrer">GitHub ↗</a></footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Código copiado</div>
-  <script src="app.js?v=20261228p"></script>
+  <script src="app.js?v=20261228m3"></script>
 </body>
 </html>
