@@ -1,0 +1,12 @@
+services:
+  tinyprice-edge:
+    image: supabase/edge-runtime:v1.77.4
+    ports:
+      - "127.0.0.1:9000:9000"
+    env_file:
+      - path: ./supabase/.env.local
+        required: false
+    volumes:
+      - ./supabase/functions:/home/deno/functions:ro
+    command: start --main-service /home/deno/functions/main
+    restart: unless-stopped

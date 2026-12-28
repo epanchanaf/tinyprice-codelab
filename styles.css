@@ -223,3 +223,45 @@ th { background:var(--surface-soft); font-size:12px; text-transform:uppercase; l
   .app-shell { padding:0; }.lesson { margin:0; }.lesson-page { display:block !important; width:100%; min-height:0; border:0; padding:24px 0; page-break-after:always; }
   body { background:white;color:#222;font-size:11pt; }pre { white-space:pre-wrap;break-inside:avoid; }.hero { grid-template-columns:1fr; }.phone-preview { display:none; }
 }
+
+/* El selector permanece visible en ambas modalidades, también en pantallas pequeñas. */
+[hidden] { display: none !important; }
+.route-switch { display: inline-flex; flex: none; border-radius: 10px; border: 1px solid var(--line); padding: 3px; background: var(--surface-soft); }
+.route-switch button { border: 0; background: transparent; border-radius: 7px; padding: 7px 14px; cursor: pointer; color: var(--muted); font-size: 14px; font-weight: 700; }
+.route-switch button[aria-pressed="true"] { color: white; background: var(--blue-strong); }
+html[data-theme="dark"] .route-switch button[aria-pressed="true"] { color: var(--bg); }
+.lesson-page { overflow-wrap: anywhere; }
+.lesson-page details { margin: 14px 0; border: 1px solid var(--line); background: var(--surface-soft); border-radius: 10px; padding: 12px 16px; min-width: 0; }
+.lesson-page summary { color: var(--blue-strong); font-weight: 650; cursor: pointer; }
+.source summary { font-family: monospace; font-size: 13px; }
+.lesson-page details[open] > summary { margin-bottom: 12px; }
+.source pre { max-height: 32rem; margin-bottom: 0; }
+.source pre[data-file]::before { display: none; }
+@media (max-width: 1100px) {
+  .duration { display: none; }
+  .hero { gap: 20px; }
+}
+@media (max-width: 960px) {
+  .hero { grid-template-columns: minmax(0,1fr); }
+  .phone-preview { display: none; }
+  .architecture { grid-template-columns: 1fr; }
+  .arch-arrow { transform: rotate(90deg); }
+}
+@media (max-width: 520px) {
+  .topbar, .topbar-actions { gap: 6px; }
+  .route-switch button { padding: 7px 9px; font-size: 13px; }
+  .brand { gap: 6px; }
+  .brand strong { font-size: 16px; }
+}
+@media (max-width: 365px) {
+  .brand-mark { display: none; }
+}
+@media (max-width: 820px) {
+  .topbar-actions { min-width: 0; }
+}
+.lesson-page { scroll-margin-top: var(--header-h); }
+.split-code > div { min-width: 0; }
+@media (min-width: 821px) and (max-width: 1080px) {
+  .split-code { grid-template-columns: minmax(0, 1fr); }
+  .split-code pre { height: auto; }
+}

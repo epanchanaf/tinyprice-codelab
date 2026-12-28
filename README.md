@@ -1,29 +1,31 @@
 # TinyPrice Codelab
 
-Experiencia local, autocontenida y sin proceso de compilación para reproducir la app TinyPrice con Android, TinyFish Search y Supabase Edge Functions alojadas. Incluye la instalación y activación de la skill oficial `android-cli` para Codex y Gemini CLI.
+Construye un comparador de ofertas con Android, Kotlin, Compose, TinyFish Search y Agent. La guía mantiene 16 pasos con archivos completos, pruebas y puntos de comprobación. La app de práctica y el servidor están en [reference](reference/README.md).
 
-## Versión pública
+| Ruta | Servidor | Requisitos adicionales |
+| --- | --- | --- |
+| [Local](https://epanchanaf.github.io/tinyprice-codelab/?modo=local#step-0) | Supabase Edge Runtime en el equipo | Docker con Compose v2.24 o posterior |
+| [Nube](https://epanchanaf.github.io/tinyprice-codelab/?modo=nube#step-0) | Edge Function en un proyecto personal | Supabase, Node.js 22 o 24 y npm |
 
-[Abrir el codelab en GitHub Pages](https://epanchanaf.github.io/tinyprice-codelab/). Se publica desde la raíz de la rama `main` de este repositorio.
+Los pasos 1 a 9 son comunes. El selector **Local / Nube** adapta las instrucciones de servidor, conexión y diagnóstico. El progreso y el tema se guardan en el navegador. La app de demostración funciona sin cuenta. Las búsquedas reales requieren una clave personal de TinyFish y pueden consumir créditos.
 
-## Abrir
-
-Desde esta carpeta ejecuta un servidor estático:
+## Ejecutar la guía en tu equipo
 
 ```bash
-python3 -m http.server 4173
+git clone https://github.com/epanchanaf/tinyprice-codelab.git
+cd tinyprice-codelab
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Después abre `http://localhost:4173`.
+Abre [la guía local](http://127.0.0.1:4173/). Para usar los comandos de la práctica, abre **otra terminal** en `tinyprice-codelab/reference`. También puedes abrir `index.html` directamente. El navegador puede limitar la copia al portapapeles desde un archivo.
 
-También es posible abrir `index.html` directamente, aunque el portapapeles del navegador puede exigir un origen `http://` para que funcione el botón **Copiar**.
+Si vienes de [IATinyFish](https://github.com/epanchanaf/IATinyFish), ejecuta `git submodule update --init --recursive` desde su raíz y abre `codelab-tinyprice/reference` como proyecto independiente en Android Studio. El paso 5 incluye una alternativa para programar las capas manualmente.
 
-## Archivos
+## Mantenimiento
 
-- `index.html`: los 16 pasos y todos los fragmentos de código.
-- `styles.css`: experiencia responsive inspirada en Google Codelabs.
-- `app.js`: navegación, progreso, tema, checklist y copia de código.
+- `index.html` contiene las lecciones y los archivos de ejemplo.
+- `app.js` gestiona la modalidad, el temario, el progreso, el tema y el portapapeles.
+- `styles.css` contiene el diseño adaptable y los estilos de impresión.
+- `reference/` contiene un proyecto Gradle completo y dos entradas de servidor con lógica compartida.
 
-La guía no proporciona código fuente inicial: cada estudiante crea el proyecto Android y escribe sus archivos durante los pasos. También explica cómo instalar Gemini CLI y la skill oficial `android-cli`; esta última se agrega al proyecto que cada estudiante construye, no al codelab.
-
-No utiliza dependencias externas ni recopila datos. El progreso se guarda únicamente en `localStorage` del navegador.
+GitHub Pages publica la raíz de la rama `main`. Mantén las claves, los códigos y los entornos privados fuera del repositorio. La guía nunca pide que introduzcas una credencial en el navegador del codelab.

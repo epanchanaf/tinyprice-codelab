@@ -1,20 +1,6 @@
 (() => {
   "use strict";
 
-  // TinyFish se completa antes de iniciar la implementación Android.
-  // Reordenamos los artículos en el DOM para que navegación, lectura e impresión
-  // sigan el mismo recorrido pedagógico.
-  const pageOrder = [
-    "step-0", "step-1", "step-7", "step-8", "step-2", "step-3",
-    "step-4", "step-5", "step-6", "step-9", "step-10", "step-11",
-    "step-12", "step-13", "step-14", "step-15",
-  ];
-  const orderedPages = pageOrder.map((id) => document.getElementById(id));
-  const lesson = document.querySelector(".lesson");
-  const lessonControls = document.querySelector(".lesson-controls");
-  const orderedFragment = document.createDocumentFragment();
-  orderedPages.forEach((page) => orderedFragment.append(page));
-  lesson.insertBefore(orderedFragment, lessonControls);
   const pages = [...document.querySelectorAll(".lesson-page")];
   const links = [...document.querySelectorAll("[data-step-link]")];
   const stepLinks = [...document.querySelectorAll(".step-link")];
@@ -32,9 +18,14 @@
   const toast = document.querySelector("#toast");
   const completeCodelab = document.querySelector("#completeCodelab");
   // Nueva versión para que el progreso previo no marque pasos distintos tras reordenarlos.
-  const storageKey = "tinyprice-codelab-state-v4";
+  const storageKey = "tinyprice-codelab-state-v5";
   let currentStep = 0;
   let toastTimer;
+
+  const modeButtons = document.querySelectorAll("[data-mode]");
+  const modeKey = "tinyprice-codelab-mode";
+  const urlMode = location.protocol === "file:" ? null : new URLSearchParams(location.search).get("modo");
+  let mode = (urlMode ?? localStorage.getItem(modeKey)) === "nube" ? "nube" : "local";
 
   const saved = readState();
   const completed = new Set(saved.completed || []);
@@ -42,20 +33,55 @@
 
   function readState() {
     try {
-      return JSON.parse(localStorage.getItem(storageKey)) || {};
+      return JSON.parse(localStorage.getItem(storageKey + "-" + mode)) || {};
     } catch {
       return {};
     }
   }
 
   function writeState() {
-    localStorage.setItem(storageKey, JSON.stringify({
+    localStorage.setItem(modeKey, mode);
+    localStorage.setItem(storageKey + "-" + mode, JSON.stringify({
       currentStep,
       completed: [...completed],
       qa: [...qa],
       theme: document.documentElement.dataset.theme || "light",
     }));
   }
+
+  function displayMode() {
+    const selected = mode === "nube" ? "cloud" : "local";
+    modeButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.mode === selected));
+    });
+    document.querySelectorAll("[data-route]").forEach((block) => {
+      block.hidden = block.dataset.route !== selected;
+    });
+    document.querySelectorAll("[data-qa]").forEach((box) => {
+      box.checked = qa.has(box.dataset.qa);
+    });
+    completeCodelab.textContent = completed.size === pages.length ? "¡Completado! ✓" : "Completar codelab";
+  }
+
+  modeButtons.forEach((button) => button.addEventListener("click", () => {
+    const nextMode = button.dataset.mode === "cloud" ? "nube" : "local";
+    if (nextMode === mode) return;
+    writeState();
+    mode = nextMode;
+    const state = readState();
+    // Los pasos de Android y TinyFish son comunes. Cada servidor tiene su propio progreso.
+    const common = [...completed].filter((index) => index < 9);
+    completed.clear();
+    for (const index of [...common, ...(state.completed || [])]) completed.add(index);
+    qa.clear();
+    for (const key of state.qa || []) qa.add(key);
+    displayMode();
+    const url = new URL(location.href);
+    url.searchParams.set("modo", mode);
+    if (url.protocol !== "file:") history.replaceState(null, "", url);
+    showStep(currentStep, { instant: true });
+    showToast(mode === "nube" ? "Supabase Cloud" : "Docker local");
+  }));
 
   function stepFromHash() {
     const match = window.location.hash.match(/^#step-(\d+)$/);
@@ -189,5 +215,6 @@
     if (index !== null && index !== currentStep) showStep(index, { keepHash: true });
   });
 
-  showStep(stepFromHash() ?? saved.currentStep ?? 0, { keepHash: true, keepScroll: true, instant: true });
+  displayMode();
+  showStep(stepFromHash() ?? (urlMode ? 0 : saved.currentStep) ?? 0, { keepHash: true, keepScroll: true, instant: true });
 })();

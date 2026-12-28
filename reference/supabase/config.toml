@@ -1,2 +1,5 @@
+project_id = "tinyprice-lab"
+
+# The hosted entry point checks X-Lab-Token before it calls TinyFish.
 [functions.search-products]
 verify_jwt = false
